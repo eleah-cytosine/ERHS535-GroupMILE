@@ -35,8 +35,8 @@ cases_2025 <- cases_year_clean %>%
   filter(year == "2025")
 
 health_name <- health %>%
-  rename(country = GC_CNT_GAD_2025) %>%
-  filter(country %in% cases_2025$country)
+  rename(country = GC_CNT_GAD_2025)
+#  filter(country %in% cases_2025$country)
 
 merged_cases_2025 <- full_join(cases_2025, health_name, by = "country")
 
