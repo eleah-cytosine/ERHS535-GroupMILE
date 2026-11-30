@@ -7,46 +7,49 @@ output:
     orientation: columns
     vertical_layout: scroll
     theme: journal
-    css: Group_Mile_CSS_file.css
+    css: bootstrap.css
+    self_contained: false 
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+   
+Global Measles Cases
+===================================== 
+    
+### Is global population associated with increased measles cases?
+    
+```{r}
+```
+    
+   
+Access to Health Resources and Measles
+=====================================     
 
-Insert Title Here {.tabset}
-------------------
+### Is access to health resources, including hospitals and pharmacies, associated with global measles cases per million?
+    
+```{r}
+```
+    
+Measles Resources
+===================================== 
+    
+### Measles Resources
 
-# Measles Graph 1 test
+### Web Image Title
+![Measles](https://www.cdc.gov/measles/media/images/2024/03/Measles-outbreak.jpg)
 
 ```{r}
-
 ```
+    
+   
+Documentation
+=====================================     
 
-Insert Title Here {.tabset}
-------------------
-
-# Measles Graph 2 test
-
+### Code Documentation
+    
 ```{r}
-
 ```
 
-Insert Title Here {.tabset}
-------------------
-
-# Measles Resources
-
-```{r}
-
-```
-
-Insert Title Here {.tabset}
-------------------
-
-# Documentation
-
-```{r}
-
-```
