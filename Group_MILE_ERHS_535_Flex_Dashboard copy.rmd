@@ -1,0 +1,52 @@
+---
+title: "Group_MILE_ERHS_535_Flex_Dashboard"
+author: "Marisa, Ian, Lauren, Eleah"
+date: "2026-11-29"
+output: 
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: scroll
+    theme: journal
+    css: Group_Mile_CSS_file.css
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+Insert Title Here {.tabset}
+------------------
+
+# Measles Graph 1 test
+
+```{r}
+
+```
+
+Insert Title Here {.tabset}
+------------------
+
+# Measles Graph 2 test
+
+```{r}
+
+```
+
+Insert Title Here {.tabset}
+------------------
+
+# Measles Resources
+
+```{r}
+
+```
+
+Insert Title Here {.tabset}
+------------------
+
+# Documentation
+
+```{r}
+
+```

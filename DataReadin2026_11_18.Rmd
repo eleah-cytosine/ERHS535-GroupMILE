@@ -52,6 +52,7 @@ health_name <- health %>%
             share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
             )
 
+
 merged_cases_2025 <- full_join(cases_year_clean, health_name, by = "country")
 
 #check join success (looking at accents on words, etc)
