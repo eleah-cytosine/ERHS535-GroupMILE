@@ -1,11 +1,11 @@
 ---
 title: "Group Project"
-author: "Eleah Flockhart, Ian McKinzey"
+author: "Eleah Flockhart, Ian McKinzey, Lauren, Marisa"
 date: "2026-11-16"
 output: html_document
 ---
 
-```{r setup, include=FALSE}
+```{r setup, include=FALSE, message=FALSE, warning=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
@@ -35,10 +35,25 @@ cases_2025 <- cases_year_clean %>%
   filter(year == "2025")
 
 health_name <- health %>%
-  rename(country = GC_CNT_GAD_2025)
-#  filter(country %in% cases_2025$country)
+  rename(country = GC_CNT_GAD_2025, 
+         n_hosp_per_cap = HL_FPC_HOS_2025,
+         n_pha_per_cap = HL_FPC_PHA_2025,
+         pop_1km_from_hosp = HL_POP_HOS_2025, 
+         pop_1km_from_oha = HL_POP_PHA_2025,
+         share_1km_from_hosp = HL_SHP_HOS_2025, 
+         share_1km_from_pha = HL_SHP_PHA_2025
+         ) %>%
+  group_by(country) %>%
+  summarize(n_hosp_per_cap = mean(n_hosp_per_cap, na.rm = TRUE), 
+            n_pha_per_cap = mean(n_pha_per_cap, na.rm = TRUE),
+            pop_1km_from_hosp = sum(pop_1km_from_hosp, na.rm = TRUE), 
+            pop_1km_from_oha = sum(pop_1km_from_oha, na.rm = TRUE),
+            share_1km_from_hosp = mean(share_1km_from_hosp, na.rm = TRUE),
+            share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
+            )
 
-merged_cases_2025 <- full_join(cases_2025, health_name, by = "country")
+
+merged_cases_2025 <- full_join(cases_year_clean, health_name, by = "country")
 
 #check join success (looking at accents on words, etc)
 non_merged_cases_2025 <- anti_join(cases_2025, health_name, by = "country")
