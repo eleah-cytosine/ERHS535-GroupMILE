@@ -1,11 +1,11 @@
 ---
 title: "Group Project"
-author: "Eleah Flockhart, Ian McKinzey"
+author: "Eleah Flockhart, Ian McKinzey, Lauren, Marisa"
 date: "2026-11-16"
 output: html_document
 ---
 
-```{r setup, include=FALSE}
+```{r setup, include=FALSE, message=FALSE, warning=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
