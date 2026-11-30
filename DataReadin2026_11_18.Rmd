@@ -1,6 +1,6 @@
 ---
 title: "Group Project"
-author: "Eleah Flockhart"
+author: "Eleah Flockhart, Ian McKinzey"
 date: "2026-11-16"
 output: html_document
 ---
