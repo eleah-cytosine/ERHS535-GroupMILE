@@ -52,8 +52,15 @@ health_name <- health %>%
             share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
             )
 
-
 merged_cases_2025 <- full_join(cases_year_clean, health_name, by = "country")
+
+cases_2025_africa <- cases_2025 %>%
+  filter(region == "AFRO")
+
+mini_test_df <- full_join(cases_2025_africa, health_name, by = "country")
+
+mini_test_df
+
 
 #check join success (looking at accents on words, etc)
 non_merged_cases_2025 <- anti_join(cases_2025, health_name, by = "country")
