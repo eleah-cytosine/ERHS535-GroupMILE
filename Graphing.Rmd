@@ -17,7 +17,7 @@ library(viridis)
 ```
 
 ```{r plot}
-mini_to_plot <- read_csv("data/mini_test_df.csv")
+mini_to_plot <- read_csv("data/africa_df.csv")
 
 mini_plot <- mini_to_plot %>%
   ggplot() +
