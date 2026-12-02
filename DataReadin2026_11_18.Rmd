@@ -37,7 +37,17 @@ cases_unique <- cases_year_clean %>%
 
 
 cases_2025 <- cases_year_clean %>%
-  filter(year == "2025")
+  filter(year == "2025") %>%
+  mutate(region = case_match(
+    region,
+    "AFRO" ~ "Africa", 
+    "AMRO" ~ "Americas",
+    "EMRO" ~ "Eastern Mediterranean",
+    "EURO" ~ "Europe",
+    "SEARO" ~ "South-East Asia",
+    "WPRO" ~ "Western Pacific"))
+
+
 
 cases_join <- left_join(cases_unique, cases_2025, by = "country")
 
