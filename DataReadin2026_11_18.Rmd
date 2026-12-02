@@ -96,7 +96,7 @@ health_name <- health %>%
 
 merged_cases_2025 <- fuzzy_join(cases_2025_newjoin, health_name, by = "country", mode = "full")
 
-cases_2025_africa <- cases_2025 %>%
+cases_2025_africa <- cases_2025_newjoin %>%
   filter(region == "AFRO")
 
 africa_df <- inner_join(cases_2025_africa, health_name, by = "country")
