@@ -12,50 +12,25 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```{r library}
 library(tidyverse)
+library(plotly)
 ```
 
+```{r plot}
+mini_to_plot <- read_csv("data/mini_test_df.csv")
+
+mini_plot <- mini_to_plot %>%
+  ggplot() +
+  geom_point(aes(x = measles_incidence_rate_per_1000000_total_population, y = total_population, 
+                 color = n_hosp_per_cap, 
+                 group = country)) +
+  labs(title = "Measles Incidence Per Million by Total Population",
+       subtitle = "Countries in Africa, 2025",
+       x = "Measles Incidence (per million)",
+       y = "Total Population", 
+       color = "Number of Hospitals per Capita") + 
+  scale_color_continuous(transform = "log10")
 
 
-```{r readin}
-cases_year <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-06-24/cases_year.csv') 
-health <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-09-29/health.csv') 
+ggplotly(mini_plot)
+
 ```
-
-
-```{r join}
-#merge and clean up 1, redone into cleanup 2
-#cleanup 2
-cases_year_clean <- cases_year %>%
-  select(-total_suspected_measles_rubella_cases, -rubella_total, -rubella_lab_confirmed, -rubella_epi_linked,
-         -rubella_clinical, -rubella_incidence_rate_per_1000000_total_population, -discarded_cases, 
-         -discarded_non_measles_rubella_cases_per_100000_total_population, -annualized_population_most_recent_year_only)
-
-cases_2025 <- cases_year_clean %>%
-  filter(year == "2025")
-
-health_name <- health %>%
-  rename(country = GC_CNT_GAD_2025, 
-         n_hosp_per_cap = HL_FPC_HOS_2025,
-         n_pha_per_cap = HL_FPC_PHA_2025,
-         pop_1km_from_hosp = HL_POP_HOS_2025, 
-         pop_1km_from_oha = HL_POP_PHA_2025,
-         share_1km_from_hosp = HL_SHP_HOS_2025, 
-         share_1km_from_pha = HL_SHP_PHA_2025
-         ) %>%
-  group_by(country) %>%
-  summarize(n_hosp_per_cap = mean(n_hosp_per_cap, na.rm = TRUE), 
-            n_pha_per_cap = mean(n_pha_per_cap, na.rm = TRUE),
-            pop_1km_from_hosp = sum(pop_1km_from_hosp, na.rm = TRUE), 
-            pop_1km_from_oha = sum(pop_1km_from_oha, na.rm = TRUE),
-            share_1km_from_hosp = mean(share_1km_from_hosp, na.rm = TRUE),
-            share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
-            )
-
-merged_cases_2025 <- full_join(cases_year_clean, health_name, by = "country")
-
-cases_2025_africa <- cases_2025 %>%
-  filter(region == "AFRO")
-
-mini_test_df <- inner_join(cases_2025_africa, health_name, by = "country")
-
-mini_test_df
