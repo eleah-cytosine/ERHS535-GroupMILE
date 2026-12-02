@@ -1,0 +1,22 @@
+/* Dashboard body formatting*/
+body {
+  background-color: #f8f9fa;
+  font-family: "Arial", Sans-Serif;
+  font-size: 40px;
+  color: ;
+
+/* Navigation bar formatting */
+}
+.navbar-inverse {
+  background-color: #222222; 
+  min-height: 55px;
+  
+}
+
+.navbar {
+  background-image: url("https://www.cdc.gov/measles/media/images/2024/03/Measles-outbreak.jpg");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 200px auto;
+}
+
