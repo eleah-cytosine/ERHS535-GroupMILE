@@ -22,6 +22,12 @@ cases_year <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience
 health <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-09-29/health.csv') 
 ```
 
+#1- make a dataset of cases in 2025 (country, year, measles numebrs including zeroes)
+#2- make a dataset with the other info of population, etc
+#3- group by country and the pops for each year, then slicemax to pull the most recent pop no matter the year
+#4- then remove year, and you have country/pop
+#5- then rejoin the datasets by country to have the most recent pop attached no matter the year (add this method to the documentation to demonstrate that all pops might not be the most recent)
+#6- then can go make the NAs for measles data into zeroes
 
 ```{r join}
 #merge and clean up 1, redone into cleanup 2
@@ -31,15 +37,29 @@ cases_year_clean <- cases_year %>%
          -rubella_clinical, -rubella_incidence_rate_per_1000000_total_population, -discarded_cases, 
          -discarded_non_measles_rubella_cases_per_100000_total_population, -annualized_population_most_recent_year_only)
 
-cases_unique <- cases_year_clean %>%
-  select(country) %>%
-  unique(incomparables = FALSE, fromLast = FALSE)
-
-
 cases_2025 <- cases_year_clean %>%
   filter(year == "2025")
 
-cases_join <- left_join(cases_unique, cases_2025, by = "country")
+otherinfodata <- cases_year_clean %>% select(region, country, iso3, year, total_population)
+
+otherinfodata <- otherinfodata %>% group_by(country)
+
+otherinfodata <- slice_max(otherinfodata, order_by = year, n = 1)
+
+cases_2025 <- cases_2025 %>% select(-region, -iso3, -year, -total_population)
+
+cases_2025_newjoin <- left_join(otherinfodata, cases_2025, by = "country")
+
+cases_2025_newjoin <- cases_2025_newjoin %>% mutate(measles_total = ifelse(!is.na(measles_total), measles_total, 0)) %>% mutate(measles_lab_confirmed = ifelse(!is.na(measles_lab_confirmed), measles_lab_confirmed, 0)) %>% mutate(measles_epi_linked = ifelse(!is.na(measles_epi_linked), measles_epi_linked, 0)) %>% mutate(measles_clinical = ifelse(!is.na(measles_clinical), measles_clinical, 0)) %>% mutate(measles_incidence_rate_per_1000000_total_population = ifelse(!is.na(measles_incidence_rate_per_1000000_total_population), measles_incidence_rate_per_1000000_total_population, 0))
+
+
+#otherinfodata <- otherinfodata %>% select(-year)
+
+#cases_unique <- cases_year_clean %>%
+  #select(country) %>%
+  #unique(incomparables = FALSE, fromLast = FALSE)
+
+#cases_join <- left_join(cases_unique, cases_2025, by = "country")
 
 health_name <- health %>%
   rename(country = GC_CNT_GAD_2025, 
@@ -59,7 +79,7 @@ health_name <- health %>%
             share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
             )
 
-merged_cases_2025 <- full_join(cases_year_clean, health_name, by = "country")
+merged_cases_2025 <- full_join(cases_2025_newjoin, health_name, by = "country")
 
 cases_2025_africa <- cases_2025 %>%
   filter(region == "AFRO")
