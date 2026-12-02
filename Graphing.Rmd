@@ -13,6 +13,7 @@ knitr::opts_chunk$set(echo = TRUE)
 ```{r library}
 library(tidyverse)
 library(plotly)
+library(viridis)
 ```
 
 ```{r plot}
@@ -28,7 +29,7 @@ mini_plot <- mini_to_plot %>%
        x = "Measles Incidence (per million)",
        y = "Total Population", 
        color = "Number of Hospitals per Capita") + 
-  scale_color_continuous(transform = "log10")
+  scale_color_viridis()
 
 
 ggplotly(mini_plot)
