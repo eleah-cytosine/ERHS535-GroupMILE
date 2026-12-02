@@ -1,0 +1,37 @@
+---
+title: "Graphing"
+output: html_document
+date: "2026-12-02"
+---
+
+```{r setup, include=FALSE, message=FALSE, warning=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r library}
+library(tidyverse)
+library(plotly)
+library(viridis)
+```
+
+```{r plot}
+mini_to_plot <- read_csv("data/africa_df.csv")
+
+mini_plot <- mini_to_plot %>%
+  ggplot() +
+  geom_point(aes(x = measles_incidence_rate_per_1000000_total_population, y = total_population, 
+                 color = n_hosp_per_cap, 
+                 group = country)) +
+  labs(title = "Measles Incidence Per Million by Total Population",
+       subtitle = "Countries in Africa, 2025",
+       x = "Measles Incidence (per million)",
+       y = "Total Population", 
+       color = "Number of Hospitals per Capita") + 
+  scale_color_viridis()
+
+
+ggplotly(mini_plot)
+
+```
