@@ -31,8 +31,15 @@ cases_year_clean <- cases_year %>%
          -rubella_clinical, -rubella_incidence_rate_per_1000000_total_population, -discarded_cases, 
          -discarded_non_measles_rubella_cases_per_100000_total_population, -annualized_population_most_recent_year_only)
 
+cases_unique <- cases_year_clean %>%
+  select(country) %>%
+  unique(incomparables = FALSE, fromLast = FALSE)
+
+
 cases_2025 <- cases_year_clean %>%
   filter(year == "2025")
+
+cases_join <- left_join(cases_unique, cases_2025, by = "country")
 
 health_name <- health %>%
   rename(country = GC_CNT_GAD_2025, 
@@ -59,7 +66,7 @@ merged_cases_2025 <- full_join(cases_year_clean, health_name, by = "country")
 non_merged_cases_2025 <- anti_join(cases_2025, health_name, by = "country")
 non_merged_cases_2025_2 <- anti_join(health_name, cases_2025, by = "country")
 #not all countries have the same name in both datasets, need to fuzzyjoin to fix this
-#as it turns out, the countries that aren't merged don't seem to exist in the health_name data set at all
+
 ```
 
 ```{r}
