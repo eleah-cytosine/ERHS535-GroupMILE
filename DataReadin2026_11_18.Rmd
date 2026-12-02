@@ -57,7 +57,7 @@ merged_cases_2025 <- full_join(cases_year_clean, health_name, by = "country")
 cases_2025_africa <- cases_2025 %>%
   filter(region == "AFRO")
 
-mini_test_df <- full_join(cases_2025_africa, health_name, by = "country")
+mini_test_df <- inner_join(cases_2025_africa, health_name, by = "country")
 
 mini_test_df
 
