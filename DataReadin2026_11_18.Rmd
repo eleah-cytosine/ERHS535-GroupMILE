@@ -13,6 +13,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```{r library}
 library(tidyverse)
+library(fuzzyjoin)
 ```
 
 
@@ -28,6 +29,8 @@ health <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tid
 #4- then remove year, and you have country/pop
 #5- then rejoin the datasets by country to have the most recent pop attached no matter the year (add this method to the documentation to demonstrate that all pops might not be the most recent)
 #6- then can go make the NAs for measles data into zeroes
+
+#7- to fix country names, use mutate casewhen to change country names and tell R what is equal
 
 ```{r join}
 #merge and clean up 1, redone into cleanup 2
@@ -79,7 +82,9 @@ health_name <- health %>%
             share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
             )
 
-merged_cases_2025 <- full_join(cases_2025_newjoin, health_name, by = "country")
+#merged_cases_2025 <- full_join(cases_2025_newjoin, health_name, by = "country")
+
+merged_cases_2025 <- fuzzy_join(cases_2025_newjoin, health_name, by = "country", mode = "full")
 
 cases_2025_africa <- cases_2025 %>%
   filter(region == "AFRO")
@@ -90,8 +95,8 @@ mini_test_df
 
 
 #check join success (looking at accents on words, etc)
-non_merged_cases_2025 <- anti_join(cases_2025, health_name, by = "country")
-non_merged_cases_2025_2 <- anti_join(health_name, cases_2025, by = "country")
+non_merged_cases_2025 <- anti_join(cases_2025_newjoin, health_name, by = "country")
+non_merged_cases_2025_2 <- anti_join(health_name, cases_2025_newjoin, by = "country")
 #not all countries have the same name in both datasets, need to fuzzyjoin to fix this
 
 ```
