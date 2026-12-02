@@ -61,6 +61,10 @@ mini_test_df <- inner_join(cases_2025_africa, health_name, by = "country")
 
 mini_test_df
 
+library(here)
+write_csv(mini_test_df, here("data", "mini_test_df.csv"))
+
+
 
 #check join success (looking at accents on words, etc)
 non_merged_cases_2025 <- anti_join(cases_2025, health_name, by = "country")
