@@ -22,11 +22,12 @@ Global Measles Cases
 
 Column {data-width=100}
 -------------------------------------
+
     
 ```{r}
 ```
 
-   
+
 Access to Health Resources and Measles
 =====================================     
 
@@ -37,22 +38,24 @@ Column {data-width=100}
     
 ```{r}
 ```
-    
+
+
 Measles Resources
 ===================================== 
     
-### Measles Resources
+
 
 Column {data-width=45}
 -------------------------------------
 
-### Web Image Title
+### 
 ![Measles](https://www.cdc.gov/measles/media/images/2024/03/Measles-outbreak.jpg)
 
-Column {data-width=55}
+Column {data-width=45}
 -------------------------------------
 
 ### What is Measles?
+- Measles is caused by the virus
 
 ### Additional Resources
 
@@ -70,8 +73,20 @@ Documentation
 
 ### Code Documentation
 
+FlexDashboard Resources: 
+- [CSS Help](https://www.w3schools.com/css/default.asp)
+
+Data Resources: 
+All data was from used from TidyTuesdays.
+- [Measles Dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-06-24/readme.md)
+
+- [Health Metrics Dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md)
+
+
 Column {data-width=100}
 -------------------------------------
+
+
     
 ```{r}
 ```
