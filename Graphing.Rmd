@@ -36,7 +36,23 @@ ggplotly(mini_plot)
 
 ```
 
-``` {r world plot}
+``` {r world leaflet}
+
+library("rnaturalearth")
+library("sf")
+library("leaflet")
+
+world_df %>%
+  mutate(polygons = ne_countries(country))
+    
+    country_centroid = st_centroid(country))
+
+leaflet(world_df) %>%
+  addTiles() %>%
+  addMarkers()
+
+
+country_centroids <- st_centroid()
 
 world_df_to_plot <- read_csv("data/world_df.csv")
 
