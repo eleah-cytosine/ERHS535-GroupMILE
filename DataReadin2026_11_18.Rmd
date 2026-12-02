@@ -1,6 +1,6 @@
 ---
 title: "Group Project"
-author: "Eleah Flockhart, Ian McKinzey, Lauren, Marisa"
+author: "Eleah Flockhart, Ian McKinzey, Lauren Hunstad, Marisa Foster"
 date: "2026-11-16"
 output: html_document
 ---
