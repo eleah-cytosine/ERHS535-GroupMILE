@@ -87,6 +87,7 @@ leaflet(world_joined_clean) %>%
              lng = ~lon, 
              lat = ~lat,
              popup = ~popup_info)
+#the color is not working
              # fillColor = ~pal(measles_incidence_rate_per_1000000_total_population))
 
 
