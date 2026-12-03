@@ -14,6 +14,7 @@ knitr::opts_chunk$set(echo = TRUE)
 ```{r library}
 library(tidyverse)
 library(fuzzyjoin)
+library(countrycode)
 ```
 
 
@@ -50,8 +51,6 @@ cases_2025 <- cases_year_clean %>%
     "EURO" ~ "Europe",
     "SEARO" ~ "South-East Asia",
     "WPRO" ~ "Western Pacific"))
-
-
 
 otherinfodata <- cases_year_clean %>% select(region, country, iso3, year, total_population)
 
@@ -92,9 +91,12 @@ health_name <- health %>%
             share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
             )
 
+health_name <- health_name %>% mutate(iso3 = countrycode(health_name$country, origin = "country.name.en", destination = "iso3c", warn = TRUE, custom_match = c(
+  "México" = "MEX")))
+
 #merged_cases_2025 <- full_join(cases_2025_newjoin, health_name, by = "country")
 
-merged_cases_2025 <- fuzzy_join(cases_2025_newjoin, health_name, by = "country", mode = "full")
+merged_cases_2025 <- full_join(cases_2025_newjoin, health_name, by = "iso3")
 
 cases_2025_africa <- cases_2025_newjoin %>%
   filter(region == "AFRO")
@@ -106,8 +108,6 @@ world_df <- inner_join(cases_2025_newjoin, health_name, by = "country")
 library(here)
 write_csv(africa_df, here("data", "africa_df.csv"))
 write_csv(world_df, here("data", "world_df.csv"))
-
-
 
 #check join success (looking at accents on words, etc)
 non_merged_cases_2025 <- anti_join(cases_2025_newjoin, health_name, by = "country")
