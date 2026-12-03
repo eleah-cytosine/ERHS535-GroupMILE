@@ -43,41 +43,35 @@ library("sf")
 library("leaflet")
 library("tidycountries")
 
+world_df <- read_csv("data/world_df.csv")
+
 world_geo <- get_country_info("all", geometry = TRUE)
 
-world_lat_lon <- world_geo %>%
-  select(common_name, lat, lon) %>%
-  rename("lng" = lon)
-  
+world_geo_new <- world_geo %>%
+  rename("country" = common_name)
 
-st_as_sf(world_lat_lon)
-# 
-# world_df %>%world_df %>%world_df %>%
-#   mutate(polygons = ne_countries(country),
-#          country_centroid = st_centroid(scale = "small"))
+world_joined <- full_join(world_geo_new, world_df, by = "country")
 
-leaflet(world_df) %>%
+world_joined_clean <- world_joined %>%
+  select(country, 
+         lat, 
+         lon, 
+         total_population, 
+         measles_total, measles_incidence_rate_per_1000000_total_population, 
+         n_hosp_per_cap, 
+         n_pha_per_cap, 
+         pop_1km_from_hosp, 
+         pop_1km_from_oha, 
+         share_1km_from_hosp)
+
+st_as_sf(world_joined_clean)
+
+leaflet(world_joined_clean) %>%
   addTiles() %>%
-  addMarkers(world_lat_lon)
+  addMarkers(world_joined_clean, 
+             lng = ~lon, 
+             lat = ~lat)
 
 
-country_centroids <- st_centroid()
-
-world_df_to_plot <- read_csv("data/world_df.csv")
-
-world_plot <- world_df_to_plot %>%
-  ggplot() +
-  geom_point(aes(x = measles_incidence_rate_per_1000000_total_population, y = total_population, 
-                 color = n_hosp_per_cap, 
-                 group = country)) +
-  labs(title = "Measles Incidence Per Million by Total Population",
-       subtitle = "Countries in Africa, 2025",
-       x = "Measles Incidence (per million)",
-       y = "Total Population", 
-       color = "Number of Hospitals per Capita") + 
-  scale_color_viridis()
-
-
-ggplotly(world_plot)
 
 ```
