@@ -41,15 +41,24 @@ ggplotly(mini_plot)
 library("rnaturalearth")
 library("sf")
 library("leaflet")
+library("tidycountries")
 
-world_df %>%
-  mutate(polygons = ne_countries(country))
-    
-    country_centroid = st_centroid(country))
+world_geo <- get_country_info("all", geometry = TRUE)
+
+world_lat_lon <- world_geo %>%
+  select(common_name, lat, lon) %>%
+  rename("lng" = lon)
+  
+
+st_as_sf(world_lat_lon)
+# 
+# world_df %>%world_df %>%world_df %>%
+#   mutate(polygons = ne_countries(country),
+#          country_centroid = st_centroid(scale = "small"))
 
 leaflet(world_df) %>%
   addTiles() %>%
-  addMarkers()
+  addMarkers(world_lat_lon)
 
 
 country_centroids <- st_centroid()
