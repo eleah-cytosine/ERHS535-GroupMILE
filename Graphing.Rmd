@@ -57,12 +57,22 @@ world_joined_clean <- world_joined %>%
          lat, 
          lon, 
          total_population, 
-         measles_total, measles_incidence_rate_per_1000000_total_population, 
+         measles_total, 
+         measles_incidence_rate_per_1000000_total_population, 
          n_hosp_per_cap, 
          n_pha_per_cap, 
          pop_1km_from_hosp, 
          pop_1km_from_oha, 
-         share_1km_from_hosp)
+         share_1km_from_hosp) %>%
+  mutate(popup_info = paste("<b>Country:</b>", country, "<br/>",
+                            "<b>Total Population:</b>", total_population, "<br/>",
+                            "<b>Total Measles Cases:</b>", measles_total, "<br/>",
+                            "<b>Measles Incidence Rate Per Million:</b>", measles_incidence_rate_per_1000000_total_population, "<br/>",
+                            "<b>Number of Hospitals Per Capita:</b>", n_hosp_per_cap, "<br/>",
+                            "<b>Number of Pharmacies Per Capita:</b>", n_pha_per_cap, "<br/>",
+                            "<b>Total Population 1km From Hospital:</b>", pop_1km_from_hosp, "<br/>",
+                            "<b>Total Population 1km From Pharmacy:</b>", pop_1km_from_oha, "<br/>",
+                            "<b>Share of Population 1km From Hospital:</b>", share_1km_from_hosp, "<br/>"))
 
 st_as_sf(world_joined_clean)
 
@@ -70,7 +80,8 @@ leaflet(world_joined_clean) %>%
   addTiles() %>%
   addMarkers(world_joined_clean, 
              lng = ~lon, 
-             lat = ~lat)
+             lat = ~lat,
+             popup = ~popup_info)
 
 
 
