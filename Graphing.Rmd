@@ -76,20 +76,18 @@ world_joined_clean <- world_joined %>%
                             "<b>Share of Population 1km From Hospital:</b>", share_1km_from_hosp, "<br/>"))
 
 #make the color palette of the points on the map based on a specific numerical column using a color scale
-pal <- colorBin(palette = viridis(n = 10), 
+pal <- colorNumeric(palette = viridis(n = 10), 
                       domain = world_joined_clean$measles_incidence_rate_per_1000000_total_population)
 
 st_as_sf(world_joined_clean)
 
 leaflet(world_joined_clean) %>%
   addTiles() %>%
-  addMarkers(world_joined_clean, 
+  addCircleMarkers(world_joined_clean, 
              lng = ~lon, 
              lat = ~lat,
-             popup = ~popup_info)
-#the color is not working
-             # fillColor = ~pal(measles_incidence_rate_per_1000000_total_population))
-
-
+             popup = ~popup_info,
+             #this color palette is not working
+             color = ~pal(measles_incidence_rate_per_1000000_total_population))
 
 ```
