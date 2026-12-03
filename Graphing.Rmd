@@ -42,6 +42,7 @@ library("rnaturalearth")
 library("sf")
 library("leaflet")
 library("tidycountries")
+library("viridis")
 
 world_df <- read_csv("data/world_df.csv")
 
@@ -74,6 +75,10 @@ world_joined_clean <- world_joined %>%
                             "<b>Total Population 1km From Pharmacy:</b>", pop_1km_from_oha, "<br/>",
                             "<b>Share of Population 1km From Hospital:</b>", share_1km_from_hosp, "<br/>"))
 
+#make the color palette of the points on the map based on a specific numerical column using a color scale
+pal <- colorBin(palette = viridis(n = 10), 
+                      domain = world_joined_clean$measles_incidence_rate_per_1000000_total_population)
+
 st_as_sf(world_joined_clean)
 
 leaflet(world_joined_clean) %>%
@@ -82,6 +87,7 @@ leaflet(world_joined_clean) %>%
              lng = ~lon, 
              lat = ~lat,
              popup = ~popup_info)
+             # fillColor = ~pal(measles_incidence_rate_per_1000000_total_population))
 
 
 
