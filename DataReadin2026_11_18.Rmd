@@ -97,7 +97,7 @@ health_name <- health_name %>% mutate(iso3 = countrycode(health_name$country, or
 
 #merged_cases_2025 <- full_join(cases_2025_newjoin, health_name, by = "country")
 
-merged_cases_2025 <- full_join(cases_2025_newjoin, health_name, by = "iso3")
+merged_cases_2025 <- inner_join(cases_2025_newjoin, health_name, by = "iso3")
 
 cases_2025_africa <- cases_2025_newjoin %>%
   filter(region == "AFRO")
@@ -113,7 +113,7 @@ write_csv(world_df, here("data", "world_df.csv"))
 #check join success (looking at accents on words, etc)
 non_merged_cases_2025 <- anti_join(cases_2025_newjoin, health_name, by = "iso3")
 non_merged_cases_2025_2 <- anti_join(health_name, cases_2025_newjoin, by = "iso3")
-#not all countries have the same name in both datasets, need to fuzzyjoin to fix this
+
 
 ```
 
