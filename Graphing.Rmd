@@ -43,6 +43,7 @@ library("sf")
 library("leaflet")
 library("tidycountries")
 library("viridis")
+library("countrycode")
 
 world_df <- read_csv("data/world_df.csv")
 
@@ -83,11 +84,16 @@ st_as_sf(world_joined_clean)
 
 leaflet(world_joined_clean) %>%
   addTiles() %>%
-  addCircleMarkers(world_joined_clean, 
-             lng = ~lon, 
-             lat = ~lat,
-             popup = ~popup_info,
-             #this color palette is not working
-             color = ~pal(measles_incidence_rate_per_1000000_total_population))
+  addCircleMarkers(lng = ~lon, 
+                   lat = ~lat,
+                   popup = ~popup_info,
+                   color = ~pal(measles_incidence_rate_per_1000000_total_population)) %>%
+  addLegend(
+    position = "bottomright",
+    pal = pal, # pal IS used here in addLegend()
+    values = ~measles_incidence_rate_per_1000000_total_population,
+    title = "Measles Incidence Rate",
+    opacity = 0.8
+  )
 
 ```
