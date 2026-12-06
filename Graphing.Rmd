@@ -98,4 +98,29 @@ leaflet(world_joined_clean) %>%
     opacity = 0.8
   )
 
+
+#make the color palette of the points on the map based on a specific numerical column using a color scale
+pal2 <- colorBin(palette = viridis(n = 5), 
+                      domain = world_joined_clean$share_1km_from_hosp,
+                #create the bins that the legend will group your numeric values into
+                bins = c(0, 5, 10, 15, 20, 25, 30))
+
+#POLYGON PLOT for share of pop 1km from hospital > COLOR SCALE IS NOT WORKING PROPERLY
+leaflet(world_joined_clean) %>%
+  addTiles() %>%
+  addPolygons(
+    fillColor = ~pal(share_1km_from_hosp),
+    fillOpacity = 0.8,
+    color = "white",
+    weight = 0.5,
+    popup = ~popup_info
+  ) %>%
+  addLegend(
+    position = "bottomright",
+    pal = pal2,
+    values = world_joined_clean$share_1km_from_hosp,
+    title = "Share of Population Within 1 Km of Hospital",
+    opacity = 0.8
+  )
+
 ```
