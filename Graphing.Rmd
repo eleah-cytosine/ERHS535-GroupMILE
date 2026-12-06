@@ -77,7 +77,7 @@ world_joined_clean <- world_joined %>%
                             "<b>Share of Population 1km From Hospital:</b>", share_1km_from_hosp, "<br/>"))
 
 #make the color palette of the points on the map based on a specific numerical column using a color scale
-pal <- colorNumeric(palette = viridis(n = ), 
+pal <- colorNumeric(palette = viridis(n = 5), 
                       domain = world_joined_clean$measles_total)
 
 st_as_sf(world_joined_clean)
