@@ -80,25 +80,6 @@ pal <- colorNumeric(palette = viridis(n = 5),
 
 st_as_sf(world_joined_clean)
 
-#CIRCLE MARKERS PLOT DONE
-# leaflet(world_joined_clean) %>%
-#   addTiles() %>%
-#   addCircleMarkers(lng = ~lon, 
-#                    lat = ~lat,
-#                    popup = ~popup_info,
-#                    color = ~pal(measles_total),
-#                    weight = 0.5,
-#                    fillColor = ~pal(measles_total),
-#                    fillOpacity = 0.8, 
-#                    radius = 6) %>%
-#   addLegend(
-#     position = "bottomright",
-#     pal = pal, # pal IS used here in addLegend()
-#     values = world_joined_clean$measles_total,
-#     title = "Total Measles Cases",
-#     opacity = 0.8
-#   )
-
 #POLYGON PLOT DONE, preferred to circle markers, but both are possible
 leaflet(world_joined_clean) %>%
   addTiles() %>%
