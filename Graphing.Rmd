@@ -49,10 +49,7 @@ world_df <- read_csv("data/world_df.csv")
 
 world_geo <- get_country_info("all", geometry = TRUE)
 
-world_geo_new <- world_geo %>%
-  rename("country" = common_name)
-
-world_joined <- full_join(world_geo_new, world_df, by = "country")
+world_joined <- full_join(world_geo, world_df, by = join_by("cca3" == "iso3")
 
 world_joined_clean <- world_joined %>%
   select(country, 
