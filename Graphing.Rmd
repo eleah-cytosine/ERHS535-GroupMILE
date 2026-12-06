@@ -66,7 +66,8 @@ world_joined_clean <- world_joined %>%
          pop_1km_from_hosp, 
          pop_1km_from_oha, 
          share_1km_from_hosp) %>%
-  mutate(popup_info = paste("<b>Country:</b>", country, "<br/>",
+  mutate(popup_info = paste("<h3 style='text-align:center;'>", country, "</h3>", #style means title
+                            "<hr>", #small horizontal line to break up text
                             "<b>Total Population:</b>", total_population, "<br/>",
                             "<b>Total Measles Cases:</b>", measles_total, "<br/>",
                             "<b>Measles Incidence Rate Per Million:</b>", measles_incidence_rate_per_1000000_total_population, "<br/>",
