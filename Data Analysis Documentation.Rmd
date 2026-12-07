@@ -1,0 +1,25 @@
+---
+title: "Data Analysis Documentation"
+author: "Lauren Hunstad"
+date: "2026-12-07"
+output: word_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Data Cleaning
+
+#Pre-data cleaning notes from Brooke
+#1- make a dataset of cases in 2025 (country, year, measles numebrs including zeroes)
+#2- make a dataset with the other info of population, etc
+#3- group by country and the pops for each year, then slicemax to pull the most recent pop no matter the year
+#4- then remove year, and you have country/pop
+#5- then rejoin the datasets by country to have the most recent pop attached no matter the year (add this method to the documentation to demonstrate that all pops might not be the most recent)
+#6- then can go make the NAs for measles data into zeroes
+
+#7- to fix country names, use mutate casewhen to change country names and tell R what is equal
+
+
+

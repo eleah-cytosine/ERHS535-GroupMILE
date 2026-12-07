@@ -9,34 +9,18 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-
-
 ```{r library}
 library(tidyverse)
-#library(fuzzyjoin)
-#install.packages("countrycode")
 library(countrycode)
 ```
-
-
 
 ```{r readin}
 cases_year <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-06-24/cases_year.csv') 
 health <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-09-29/health.csv') 
 ```
 
-#1- make a dataset of cases in 2025 (country, year, measles numebrs including zeroes)
-#2- make a dataset with the other info of population, etc
-#3- group by country and the pops for each year, then slicemax to pull the most recent pop no matter the year
-#4- then remove year, and you have country/pop
-#5- then rejoin the datasets by country to have the most recent pop attached no matter the year (add this method to the documentation to demonstrate that all pops might not be the most recent)
-#6- then can go make the NAs for measles data into zeroes
-
-#7- to fix country names, use mutate casewhen to change country names and tell R what is equal
-
 ```{r join}
-#merge and clean up 1, redone into cleanup 2
-#cleanup 2
+#data clean up, removing un-needed data, etc
 cases_year_clean <- cases_year %>%
   select(-total_suspected_measles_rubella_cases, -rubella_total, -rubella_lab_confirmed, -rubella_epi_linked,
          -rubella_clinical, -rubella_incidence_rate_per_1000000_total_population, -discarded_cases, 
@@ -53,6 +37,7 @@ cases_2025 <- cases_year_clean %>%
     "SEARO" ~ "South-East Asia",
     "WPRO" ~ "Western Pacific"))
 
+#create another data set with non-measles data to make merging easier
 otherinfodata <- cases_year_clean %>% select(region, country, iso3, year, total_population)
 
 otherinfodata <- otherinfodata %>% group_by(country)
@@ -61,21 +46,16 @@ otherinfodata <- slice_max(otherinfodata, order_by = year, n = 1)
 
 cases_2025 <- cases_2025 %>% select(-region, -iso3, -year, -total_population)
 
+#merge measles data with country data for finalized measles data set
 cases_2025_newjoin <- left_join(otherinfodata, cases_2025, by = "country")
 
+#make NAs into zeroes
 cases_2025_newjoin <- cases_2025_newjoin %>% mutate(measles_total = ifelse(!is.na(measles_total), measles_total, 0)) %>% mutate(measles_lab_confirmed = ifelse(!is.na(measles_lab_confirmed), measles_lab_confirmed, 0)) %>% mutate(measles_epi_linked = ifelse(!is.na(measles_epi_linked), measles_epi_linked, 0)) %>% mutate(measles_clinical = ifelse(!is.na(measles_clinical), measles_clinical, 0)) %>% mutate(measles_incidence_rate_per_1000000_total_population = ifelse(!is.na(measles_incidence_rate_per_1000000_total_population), measles_incidence_rate_per_1000000_total_population, 0))
 
-#remove a duplicate/incorrect row where the country is listed as NA
+#remove an incorrect row where the country is listed as NA
 cases_2025_newjoin <- cases_2025_newjoin %>% filter(year != 2013)
 
-#otherinfodata <- otherinfodata %>% select(-year)
-
-#cases_unique <- cases_year_clean %>%
-  #select(country) %>%
-  #unique(incomparables = FALSE, fromLast = FALSE)
-
-#cases_join <- left_join(cases_unique, cases_2025, by = "country")
-
+#clean up the health data set into a usable format
 health_name <- health %>%
   rename(country = GC_CNT_GAD_2025, 
          n_hosp_per_cap = HL_FPC_HOS_2025,
@@ -94,24 +74,27 @@ health_name <- health %>%
             share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
             )
 
-#ignore the error about Kosovo, we don't need to fix it to use this data set
-#also removing a country that is not recognized as a country in other data sets
+#ignore the error about Kosovo, we don't need to fix it to use this data set for our purpose
+#removing Northern Cyprus which is not recognized as a country in other data sets
 health_name <- health_name %>% mutate(iso3 = countrycode(health_name$country, origin = "country.name.en", destination = "iso3c", warn = TRUE, custom_match = c(
   "México" = "MEX"))) %>% slice(-126)
 
-#merged_cases_2025 <- full_join(cases_2025_newjoin, health_name, by = "country")
-
+#merge measles data set with hospital/healthcare data set
 merged_cases_2025 <- inner_join(cases_2025_newjoin, health_name, by = "iso3")
 
+#trial data set with data from African countries to trial graphing/mapping
 cases_2025_africa <- cases_2025_newjoin %>%
   filter(region == "AFRO")
 
 africa_df <- inner_join(cases_2025_africa, health_name, by = "iso3")
 
+#same data set as merged_cases_2025, but used to load into the graphing Rmd
 world_df <- inner_join(cases_2025_newjoin, health_name, by = "iso3")
 
+#remove extra country column that was causing graphing errors in the graphing Rmd
 world_df <- world_df %>% select(-country.y)
 
+#write csv files to the project of the trial data set and the world data set
 library(here)
 write_csv(africa_df, here("data", "africa_df.csv"))
 write_csv(world_df, here("data", "world_df.csv"))
@@ -119,9 +102,4 @@ write_csv(world_df, here("data", "world_df.csv"))
 #check join success (looking at accents on words, etc)
 non_merged_cases_2025 <- anti_join(cases_2025_newjoin, health_name, by = "iso3")
 non_merged_cases_2025_2 <- anti_join(health_name, cases_2025_newjoin, by = "iso3")
-
-
 ```
-
-
-
