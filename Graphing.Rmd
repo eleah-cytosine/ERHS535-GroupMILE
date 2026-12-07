@@ -101,29 +101,12 @@ leaflet(world_joined_clean) %>%
     opacity = 0.8
   )
 
-#try world_joined
-leaflet(world_joined) %>%
-  addTiles() %>%
-  addPolygons(
-    fillColor = ~pal(measles_total),
-    fillOpacity = 0.8,
-    color = "white",
-    weight = 0.5
-  ) %>%
-  addLegend(
-    position = "bottomright",
-    pal = pal,
-    values = world_joined_clean$measles_total,
-    title = "Total Measles Cases",
-    opacity = 0.8
-  )
-
 
 #make the color palette of the points on the map based on a specific numerical column using a color scale
 pal2 <- colorBin(palette = viridis(n = 5), 
                       domain = world_joined_clean$share_1km_from_hosp,
                 #create the bins that the legend will group your numeric values into
-                bins = c(0, 5, 10, 15, 20, 25, 30))
+                bins = c(0, 15, 30, 45, 60, 75, 90))
 
 #POLYGON PLOT for share of pop 1km from hospital > COLOR SCALE IS NOT WORKING PROPERLY
 leaflet(world_joined_clean) %>%
