@@ -44,16 +44,16 @@ library("leaflet")
 library("tidycountries")
 library("viridis")
 library("countrycode")
+library("scales")
 
 world_df <- read_csv("data/world_df.csv")
 
 world_geo <- get_country_info("all", geometry = TRUE)
 
-world_joined <- full_join(world_geo, world_df, by = join_by("cca3" == "iso3")
+world_joined <- inner_join(world_geo, world_df, by = join_by("cca3" == "iso3"))
 
 world_joined_clean <- world_joined %>%
-  select(country, 
-         lat, 
+  select(lat, 
          lon, 
          total_population, 
          measles_total, 
@@ -89,6 +89,23 @@ leaflet(world_joined_clean) %>%
     color = "white",
     weight = 0.5,
     popup = ~popup_info
+  ) %>%
+  addLegend(
+    position = "bottomright",
+    pal = pal,
+    values = world_joined_clean$measles_total,
+    title = "Total Measles Cases",
+    opacity = 0.8
+  )
+
+#try world_joined
+leaflet(world_joined) %>%
+  addTiles() %>%
+  addPolygons(
+    fillColor = ~pal(measles_total),
+    fillOpacity = 0.8,
+    color = "white",
+    weight = 0.5
   ) %>%
   addLegend(
     position = "bottomright",
