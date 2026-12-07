@@ -103,6 +103,7 @@ leaflet(world_joined_clean) %>%
 
 
 #make the color palette of the points on the map based on a specific numerical column using a color scale
+#try using magma color palette
 pal2 <- colorBin(palette = viridis(n = 5), 
                       domain = world_joined_clean$share_1km_from_hosp,
                  bins = c(0,15,30,60,120))
