@@ -52,8 +52,11 @@ world_geo <- get_country_info("all", geometry = TRUE)
 
 world_joined <- inner_join(world_geo, world_df, by = join_by("cca3" == "iso3"))
 
+world_joined <- world_joined %>% mutate(country = country.x)
+
 world_joined_clean <- world_joined %>%
-  select(lat, 
+  select(country,
+         lat, 
          lon, 
          total_population, 
          measles_total, 

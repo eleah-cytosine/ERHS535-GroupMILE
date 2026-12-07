@@ -110,6 +110,8 @@ africa_df <- inner_join(cases_2025_africa, health_name, by = "iso3")
 
 world_df <- inner_join(cases_2025_newjoin, health_name, by = "iso3")
 
+world_df <- world_df %>% select(-country.y)
+
 library(here)
 write_csv(africa_df, here("data", "africa_df.csv"))
 write_csv(world_df, here("data", "world_df.csv"))
