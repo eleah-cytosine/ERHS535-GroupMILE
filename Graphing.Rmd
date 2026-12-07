@@ -2,6 +2,8 @@
 title: "Graphing"
 output: html_document
 date: "2026-12-02"
+editor_options: 
+  chunk_output_type: inline
 ---
 
 ```{r setup, include=FALSE, message=FALSE, warning=FALSE}
