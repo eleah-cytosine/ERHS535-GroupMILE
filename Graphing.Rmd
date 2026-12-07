@@ -38,7 +38,7 @@ ggplotly(mini_plot)
 
 ```
 
-``` {r world leaflet}
+``` {r prepare dataset for global leaflets}
 
 library("rnaturalearth")
 library("sf")
@@ -81,13 +81,15 @@ world_joined_clean <- world_joined %>%
 
 world_joined_clean <- distinct(world_joined_clean)
 
-#make the color palette of the points on the map based on a specific numerical column using a color scale
+st_as_sf(world_joined_clean)
+
+```
+
+```{r global plot - total measles cases}
+
 pal <- colorNumeric(palette = viridis(n = 5), 
                       domain = world_joined_clean$measles_total)
 
-st_as_sf(world_joined_clean)
-
-#POLYGON PLOT DONE, preferred to circle markers, but both are possible
 leaflet(world_joined_clean) %>%
   addTiles() %>%
   addPolygons(
@@ -104,15 +106,14 @@ leaflet(world_joined_clean) %>%
     title = "Total Measles Cases",
     opacity = 0.8
   )
+```
 
+```{r global plot - share of pop within 1 km of hospital}
 
-#make the color palette of the points on the map based on a specific numerical column using a color scale
-#try using magma color palette
 pal2 <- colorBin(palette = viridis(n = 5), 
                       domain = world_joined_clean$share_1km_from_hosp,
                  bins = c(0,15,30,60,120))
 
-#POLYGON PLOT for share of pop 1km from hospital > COLOR SCALE IS NOT WORKING PROPERLY
 leaflet(world_joined_clean) %>%
   addTiles() %>%
   addPolygons(
