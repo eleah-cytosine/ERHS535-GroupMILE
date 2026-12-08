@@ -18,6 +18,72 @@
 
 <link rel="icon" href="data:image/x-icon;" type="image/x-icon">
 
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
 
 <script type="text/javascript">
 window.FlexDashboardComponents = [];
@@ -1851,6 +1917,12 @@ window.FlexDashboardComponents.push({
 
 <div id="dashboard-container">
 
+<div class="knitr-options" data-fig-width="576" data-fig-height="460">
+
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(viridis)</span></code></pre></div>
 <div id="global-measles-cases" class="section level1">
 <h1>Global Measles Cases</h1>
 <div id="is-global-population-associated-with-increased-measles-cases"
@@ -1861,6 +1933,83 @@ class="section level3">
 <h2>Column</h2>
 <div class="knitr-options" data-fig-width="576" data-fig-height="460">
 
+</div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;rnaturalearth&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;sf&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;leaflet&quot;</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;tidycountries&quot;</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;viridis&quot;</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;countrycode&quot;</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;scales&quot;</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>world_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/world_df.csv&quot;</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>world_geo <span class="ot">&lt;-</span> <span class="fu">get_country_info</span>(<span class="st">&quot;all&quot;</span>, <span class="at">geometry =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>world_joined <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(world_geo, world_df, <span class="at">by =</span> <span class="fu">join_by</span>(<span class="st">&quot;cca3&quot;</span> <span class="sc">==</span> <span class="st">&quot;iso3&quot;</span>))</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>world_joined <span class="ot">&lt;-</span> world_joined <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">country =</span> country.x)</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a>world_joined_clean <span class="ot">&lt;-</span> world_joined <span class="sc">%&gt;%</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a>  <span class="fu">select</span>(country,</span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a>         lat, </span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>         lon, </span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>         total_population, </span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a>         measles_total, </span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a>         measles_incidence_rate_per_1000000_total_population, </span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a>         n_hosp_per_cap, </span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a>         n_pha_per_cap, </span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a>         pop_1km_from_hosp, </span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a>         pop_1km_from_oha, </span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a>         share_1km_from_hosp) <span class="sc">%&gt;%</span></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">popup_info =</span> <span class="fu">paste</span>(<span class="st">&quot;&lt;h3 style=&#39;text-align:center;&#39;&gt;&quot;</span>, country, <span class="st">&quot;&lt;/h3&gt;&quot;</span>, <span class="co">#style means title</span></span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a>                            <span class="st">&quot;&lt;hr&gt;&quot;</span>, <span class="co">#small horizontal line to break up text</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a>                            <span class="st">&quot;&lt;b&gt;Total Population:&lt;/b&gt;&quot;</span>, total_population, <span class="st">&quot;&lt;br/&gt;&quot;</span>,</span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a>                            <span class="st">&quot;&lt;b&gt;Total Measles Cases:&lt;/b&gt;&quot;</span>, measles_total, <span class="st">&quot;&lt;br/&gt;&quot;</span>,</span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a>                            <span class="st">&quot;&lt;b&gt;Measles Incidence Rate Per Million:&lt;/b&gt;&quot;</span>, measles_incidence_rate_per_1000000_total_population, <span class="st">&quot;&lt;br/&gt;&quot;</span>,</span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a>                            <span class="st">&quot;&lt;b&gt;Number of Hospitals Per Capita:&lt;/b&gt;&quot;</span>, n_hosp_per_cap, <span class="st">&quot;&lt;br/&gt;&quot;</span>,</span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a>                            <span class="st">&quot;&lt;b&gt;Number of Pharmacies Per Capita:&lt;/b&gt;&quot;</span>, n_pha_per_cap, <span class="st">&quot;&lt;br/&gt;&quot;</span>,</span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a>                            <span class="st">&quot;&lt;b&gt;Total Population 1km From Hospital:&lt;/b&gt;&quot;</span>, pop_1km_from_hosp, <span class="st">&quot;&lt;br/&gt;&quot;</span>,</span>
+<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a>                            <span class="st">&quot;&lt;b&gt;Total Population 1km From Pharmacy:&lt;/b&gt;&quot;</span>, pop_1km_from_oha, <span class="st">&quot;&lt;br/&gt;&quot;</span>,</span>
+<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a>                            <span class="st">&quot;&lt;b&gt;Share of Population 1km From Hospital:&lt;/b&gt;&quot;</span>, share_1km_from_hosp, <span class="st">&quot;&lt;br/&gt;&quot;</span>))</span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" tabindex="-1"></a>world_joined_clean <span class="ot">&lt;-</span> <span class="fu">distinct</span>(world_joined_clean)</span>
+<span id="cb2-41"><a href="#cb2-41" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" tabindex="-1"></a><span class="fu">st_as_sf</span>(world_joined_clean)</span></code></pre></div>
+<pre><code>Simple feature collection with 176 features and 12 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: -180 ymin: -55.90223 xmax: 180 ymax: 83.11388
+Geodetic CRS:  WGS 84
+# A tibble: 176 × 13
+   country       lat   lon total_population measles_total measles_incidence_ra…¹
+   &lt;chr&gt;       &lt;dbl&gt; &lt;dbl&gt;            &lt;dbl&gt;         &lt;dbl&gt;                  &lt;dbl&gt;
+ 1 Afghanistan  33    65           43844112          6739                 369.  
+ 2 Angola      -12.5  18.5         37885850             0                   0   
+ 3 Albania      41    20            2771508            14                  12.1 
+ 4 United Ara…  24    54           11346000           113                  23.9 
+ 5 Argentina   -34   -64           45851378            33                   1.73
+ 6 Armenia      40    45            2952365             6                   4.88
+ 7 Australia   -27   133           26974026            69                   6.14
+ 8 Austria      47.3  13.3          9113574            81                  21.3 
+ 9 Azerbaijan   40.5  47.5         10397713            10                   2.31
+10 Burundi      -3.5  30           14390003           276                  46.0 
+# ℹ 166 more rows
+# ℹ abbreviated name: ¹​measles_incidence_rate_per_1000000_total_population
+# ℹ 7 more variables: n_hosp_per_cap &lt;dbl&gt;, n_pha_per_cap &lt;dbl&gt;,
+#   pop_1km_from_hosp &lt;dbl&gt;, pop_1km_from_oha &lt;dbl&gt;, share_1km_from_hosp &lt;dbl&gt;,
+#   geometry &lt;MULTIPOLYGON [°]&gt;, popup_info &lt;chr&gt;</code></pre>
+<div id="section" class="section level3">
+<h3></h3>
+<div class="float">
+<img
+src="https://myteamcare.org/-/media/TeamCare/Images/News/measles-infographic.jpg"
+width="300" alt="Measles" />
+<div class="figcaption">Measles</div>
+</div>
+<div class="knitr-options" data-fig-width="960" data-fig-height="768">
+
+</div>
 </div>
 </div>
 </div>
@@ -1874,7 +2023,7 @@ associated with global measles cases per million?</h3>
 </div>
 <div id="column-1" class="section level2" data-width="100">
 <h2>Column</h2>
-<div class="knitr-options" data-fig-width="576" data-fig-height="460">
+<div class="knitr-options" data-fig-width="960" data-fig-height="768">
 
 </div>
 </div>
@@ -1883,33 +2032,18 @@ associated with global measles cases per million?</h3>
 <h1>Measles Resources</h1>
 <div id="column-2" class="section level2" data-width="45">
 <h2>Column</h2>
-<div id="section" class="section level3">
+<div id="section-1" class="section level3">
 <h3></h3>
 <div class="float">
 <img
 src="https://www.cdc.gov/measles/media/images/2024/03/Measles-outbreak.jpg"
-alt="Measles" />
+width="300" alt="Measles" />
 <div class="figcaption">Measles</div>
 </div>
-</div>
-</div>
-<div id="column-3" class="section level2" data-width="45">
-<h2>Column</h2>
-<div id="what-is-measles" class="section level3">
-<h3>What is Measles?</h3>
-</div>
-<div id="additional-resources" class="section level3">
-<h3>Additional Resources</h3>
-<ul>
-<li><a href="https://www.cdc.gov/measles/">CDC Measles
-Information</a></li>
-<li><a href="https://www.who.int/health-topics/measles">World Health
-Organization</a></li>
-</ul>
-<hr />
 <div class="knitr-options" data-fig-width="576" data-fig-height="460">
 
 </div>
+<div style="width: 100% ; height: 400px ; text-align: center; box-sizing: border-box; -moz-box-sizing: border-box; -webkit-box-sizing: border-box;" class="muted well">Shiny applications not supported in static R Markdown documents</div>
 </div>
 </div>
 </div>
@@ -1928,7 +2062,7 @@ href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09
 Metrics Dataset</a></li>
 </ul>
 </div>
-<div id="column-4" class="section level2" data-width="100">
+<div id="column-3" class="section level2" data-width="100">
 <h2>Column</h2>
 <div class="knitr-options" data-fig-width="576" data-fig-height="460">
 
