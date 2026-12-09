@@ -150,6 +150,7 @@ Row {data-height=450}
 ### Total Measles Cases by Country
 This global interactive map shows countries colored by the total measles cases, representing the sum of clinically-compatible, epidemiologically-linked, and laboratory-confirmed cases reported within each country in June 2025. 
 _Zoom in and out, and click on each country to see key demographic, measles, and health access information._
+
 ```{r global plot - total measles cases}
 
 library(tidyverse)
@@ -185,6 +186,7 @@ Row {data-height=450}
 ### Share of Population Within 1 Km of Hospital by Country
 This global interactive map shows countries colored by the share of their population who is within 1 kilometer of a hospital.
 _Zoom in and out, and click on each country to see key demographic, measles, and health access information._
+
 ```{r global plot - share of pop within 1 km of hospital}
 
 pal2 <- colorBin(palette = viridis(n = 5), 
@@ -217,6 +219,7 @@ Row {data-height=450}
 ### Number of Pharmacies Per Capita by Country
 This global interactive map shows countries colored by the number of pharmacies per capita (amount per person) existing within that country.
 _Zoom in and out, and click on each country to see key demographic, measles, and health access information._
+
 ```{r global plot - number of pharmacies per capita}
 
 pal2 <- colorBin(palette = viridis(n = 5), 
