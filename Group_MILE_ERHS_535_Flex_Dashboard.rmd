@@ -1,5 +1,5 @@
 ---
-title: "Global Evaluation of Measles Cases"
+title: "Snapshot: Global Evaluation of Measles Cases"
 author: "Eleah Flockhart, Ian McKinzey, Lauren Hunstad, Marisa Foster"
 output: 
   flexdashboard::flex_dashboard:
@@ -263,13 +263,13 @@ Column {data-width=1000}
 ### Code Documentation
 
 
-Data Resources: 
+**Data Resources:** 
 
 - All data is from TidyTuesdays.
 - [Measles Dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-06-24/readme.md)
 - [Health Metric Dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md)
 
-R Packages: 
+**R Packages:**
 
 -The [tidyverse](https://tidyverse.org/) package was used throughout the data processing for reading in the data, data cleaning, and merging the many data frames. The readr section of the package was essential for reading in the initial data. The dplyr section of the package was necessary for merging data frames, changing column names, removing unnecessary columns and rows, and grouping the data. This package is an important package for many data processing scripts in R and R Markdown.
 
@@ -289,9 +289,9 @@ R Packages:
 
 Column {data-width=1000}
 -------------------------------------
-### Code Documentation
+### Analysis Documentation
 
-Data Analysis: 
+**Data Analysis:**
 
 The data comes from several sources. The first data set involved in our project 
 is a Tidy Tuesday data set from 06/24/25, regarding measles cases information worldwide. 
