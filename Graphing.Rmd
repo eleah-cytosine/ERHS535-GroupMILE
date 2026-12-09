@@ -19,26 +19,6 @@ library(viridis)
 ```
 
 
-```{r africa plot}
-# mini_to_plot <- read_csv("data/africa_df.csv")
-# 
-# mini_plot <- mini_to_plot %>%
-#   ggplot() +
-#   geom_point(aes(x = measles_incidence_rate_per_1000000_total_population, y = total_population, 
-#                  color = n_hosp_per_cap, 
-#                  group = country)) +
-#   labs(title = "Measles Incidence Per Million by Total Population",
-#        subtitle = "Countries in Africa, 2025",
-#        x = "Measles Incidence (per million)",
-#        y = "Total Population", 
-#        color = "Number of Hospitals per Capita") + 
-#   scale_color_viridis()
-# 
-# 
-# ggplotly(mini_plot)
-
-```
-
 ``` {r prepare dataset for global leaflets}
 
 library("tidyverse")
@@ -116,6 +96,42 @@ finaldatatable <- world_joined_clean %>%
 world_joined_clean <- distinct(world_joined_clean)
 
 st_as_sf(world_joined_clean)
+
+```
+```{r region plots}
+
+library("here")
+cases_2025_newjoin <- read_csv("data/cases_2025_newjoin.csv")
+
+world_w_regions <- world_df %>%
+  left_join(select(cases_2025_newjoin, iso3, region), by = "iso3")
+
+world_w_regions %>%
+  mutate(region = case_match(
+    region.y,
+    "AFRO" ~ "Africa",
+    "AMRO" ~ "Americas",
+    "EMRO" ~ "Eastern Mediterranean",
+    "EURO" ~ "Europe",
+    "SEARO" ~ "South-East Asia",
+    "WPRO" ~ "Western Pacific"))
+
+
+mini_plot <- world_w_regions %>%
+  ggplot() +
+  geom_point(aes(x = measles_total, y = n_hosp_per_cap,
+                 color = total_population,
+                 group = country.x)) +
+  labs(title = "Measles Incidence Per Million by Total Population",
+       subtitle = "June 2025, World Health Organization",
+       x = "Measles Incidence (per million)",
+       y = "Total Population",
+       color = "Number of Hospitals per Capita") +
+  scale_color_viridis() +
+  facet_wrap(~region.y, nrow = 2)
+
+
+ggplotly(mini_plot)
 
 ```
 
