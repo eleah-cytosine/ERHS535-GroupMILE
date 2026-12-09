@@ -75,7 +75,7 @@ datatable(world_joined_clean)
 Row
 -------------------------------------
 
-### Reported Measles cases in 2025
+### Reported Measles cases in June 2025
 
 ```{r value box - total cases}
 flexdashboard::valueBox(comma(sum(world_joined_clean$measles_total)), icon = "fa-virus", color = "#2878A5")
