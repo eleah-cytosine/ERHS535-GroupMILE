@@ -106,18 +106,29 @@ cases_2025_newjoin <- read_csv("data/cases_2025_newjoin.csv")
 world_w_regions <- world_df %>%
   left_join(select(cases_2025_newjoin, iso3, region), by = "iso3")
 
+world_w_regions %>%
+  mutate(region = case_match(
+    region.y,
+    "AFRO" ~ "Africa",
+    "AMRO" ~ "Americas",
+    "EMRO" ~ "Eastern Mediterranean",
+    "EURO" ~ "Europe",
+    "SEARO" ~ "South-East Asia",
+    "WPRO" ~ "Western Pacific"))
+
+
 mini_plot <- world_w_regions %>%
   ggplot() +
-  geom_point(aes(x = measles_incidence_rate_per_1000000_total_population, y = total_population,
-                 color = n_hosp_per_cap,
-                 group = country)) +
+  geom_point(aes(x = measles_total, y = n_hosp_per_cap,
+                 color = total_population,
+                 group = country.x)) +
   labs(title = "Measles Incidence Per Million by Total Population",
        subtitle = "June 2025, World Health Organization",
        x = "Measles Incidence (per million)",
        y = "Total Population",
        color = "Number of Hospitals per Capita") +
   scale_color_viridis() +
-  facet_wrap(world_w_regions$region.x, nrow = 2)
+  facet_wrap(~region.y, nrow = 2)
 
 
 ggplotly(mini_plot)
