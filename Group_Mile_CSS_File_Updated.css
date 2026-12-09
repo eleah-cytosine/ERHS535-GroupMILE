@@ -1,0 +1,88 @@
+:root {
+  --navy: #17324D;
+  --navy-light: #315B78;
+  --page: #F5F7FA;
+  --panel: #FFFFFF;
+  --line: #E1E7ED;
+  --text: #263445;
+  --text-muted: #465568;
+  --link: #2878A5;
+}
+
+body {
+  background-color: var(--page);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.navbar-inverse {
+  background-color: var(--navy);
+  border-color: var(--navy);
+}
+
+.navbar-inverse .navbar-brand {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+  color: #FFFFFF;
+}
+
+.navbar-inverse .navbar-nav > .active > a,
+.navbar-inverse .navbar-nav > .active > a:hover,
+.navbar-inverse .navbar-nav > .active > a:focus,
+.navbar-inverse .navbar-nav > li > a:hover {
+  background-color: var(--navy-light);
+  color: #FFFFFF;
+}
+
+.chart-wrapper {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.chart-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 2px solid var(--line);
+  padding: 12px 14px 10px;
+}
+
+.chart-stage p,
+.chart-stage li {
+  color: var(--text-muted);
+}
+
+.chart-stage .float img,
+.chart-stage figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.leaflet-popup-content {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.leaflet-popup-content h3 {
+  text-align: center;
+  font-size: 16px;
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover,
+a:focus {
+  color: var(--navy);
+}

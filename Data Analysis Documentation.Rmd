@@ -1,0 +1,51 @@
+---
+title: "Data Analysis Documentation"
+author: "Lauren Hunstad"
+date: "2026-12-07"
+output: word_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The data comes from several sources. The first data set involved in our project 
+is a Tidy Tuesday data set from 06/24/25, regarding measles cases information worldwide. 
+The data has information about measles and rubella cases, population numbers, and more 
+for almost all of the countries around the world, going back 10+ years.
+
+The second data set involved in our project is a Tidy Tuesday data set from 9/29/26.
+This data set has different metrics of health data, such as average distance from a 
+hospital, what proportion of the population is within 1 km of a hospital, and more. 
+
+The first steps of our data analysis process included removing unneeded data from 
+each data set. For example, we removed all rubella-related data from the first data 
+set, to focus exclusively on measles. We sorted out only the most recent year of data 
+for each country, whether that was 2025 or an earlier year, and used the most 
+recent data for each country to continue on with.
+
+We then transformed all NA values into zeroes in the measles data set, and 
+removed an incorrectly listed row in the data. For the health data set, we renamed 
+the columns to more useful labels, then used the countrycode package to add a column 
+with the iso3 code for each country in the data set. We also removed a country that 
+isn't recognized in the other data sets for ease of future analysis. We then merged 
+the health data and the measles data together based on matching iso3 values.
+
+From there, the cleaned data was used to create a saved csv that could then be 
+loaded into the Graphing Rmd for use in creating our plots.
+
+We then used get_country_info from the tidycountries package to load in information 
+about each country, including the geometry information used to create our maps. 
+After merging our health/measles data set with the world geometry data set, we 
+had a finalized data set that could be used for graphing.
+
+We then cleaned up the finalized data set by selecting the key information columns 
+that we wanted to include in the maps. We also determined what information would go 
+into the pop ups on the maps, that appear as you hover over each country.
+
+From there, we were able to write the code to create two maps, one showing total measles 
+cases for each country, and one showing what share of a population was within 1 km 
+of a hospital. For ease of interpretation, each graph was independently labeled, 
+but the graphs share the same color scheme to increase aesthetic cohesion.
+
+
