@@ -1,7 +1,6 @@
 ---
 title: "Global Evaluation of Measles Cases"
 author: "Marisa, Ian, Lauren, Eleah"
-date: "2026-11-29"
 output: 
   flexdashboard::flex_dashboard:
     orientation: columns
@@ -14,6 +13,21 @@ output:
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
 ```
+
+Project Overview {data-orientation=rows}
+===================================== 
+
+Row {data-height=450}
+-------------------------------------
+
+### Project Overview
+
+Measles is a highly contagious disease, generally spread by droplets full of virus from an infected person's mouth and nose. Before the measles vaccine, it was a common childhood illness that resulted in the death of many children every year. The disease was especially deadly due to its suppression of the immune system, and ability to remove acquired immunity to other diseases gained from vaccination or prior exposure (Mina et al., 2019). However, the invention and widespread adoption of the measles vaccine has made the disease rare in areas where vaccination rates are high enough to provide herd immunity. Since the virus does not naturally transmit to humans from anything except other humans, and the vaccine effectively prevents people from catching the virus, measles can be effectively controlled, and potentially even eliminated, through vaccination. However, vaccination rates have been dropping since 2019 all over the world, allowing the disease to spread (Plans-Rubio, 2025).
+One possible contributor to the drop in vaccination rate could be access to healthcare. Access to healthcare varies by government and socioeconomic status, but also In order to investigate potential correlation between measles incidence and access to healthcare we combined a dataset of measles incidence (https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-06-24) across the planet, with a dataset of access to healthcare in different urban areas around the world (https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md). Explore the dashboard to see measles cases in June 2025 and metrics of access to healthcare in individual countries, as well as maps and graphs showing how these countries compare to each other.
+
+https://doi.org/10.1126/science.aay6485
+
+Plans-Rubió, P. (2025). Measles Vaccination Coverage and Anti-Measles Herd Immunity Levels in the World and WHO Regions Worsened from 2019 to 2023. Vaccines, 13(2), 157. https://doi.org/10.3390/vaccines13020157
 
 
 Global Measles Cases {data-orientation=rows}
@@ -72,39 +86,22 @@ datatable(world_joined_clean)
 
 ```
 
+```{r, include=FALSE}
+st_as_sf(world_joined_clean)
+```
+
 Row
 -------------------------------------
 
-### Reported Measles cases in 2025
+### Reported Measles Cases in June 2025
 
 ```{r value box - total cases}
 flexdashboard::valueBox(comma(sum(world_joined_clean$measles_total)), icon = "fa-virus", color = "#2878A5")
 ```
 
-Row {data-height=450}
--------------------------------------
-
-### Project Overview
-
-Measles is a highly contagious disease, generally spread by droplets full of virus from an infected person's mouth and nose. Before the measles vaccine, it was a common childhood illness that resulted in the death of many children every year. The disease was especially deadly due to its suppression of the immune system, and ability to remove acquired immunity to other diseases gained from vaccination or prior exposure (Mina et al., 2019). However, the invention and widespread adoption of the measles vaccine has made the disease rare in areas where vaccination rates are high enough to provide herd immunity. Since the virus does not naturally transmit to humans from anything except other humans, and the vaccine effectively prevents people from catching the virus, measles can be effectively controlled, and potentially even eliminated, through vaccination. However, vaccination rates have been dropping since 2019 all over the world, allowing the disease to spread (Plans-Rubio, 2025).
-One possible contributor to the drop in vaccination rate could be access to healthcare. Access to healthcare varies by government and socioeconomic status, but also In order to investigate potential correlation between measles incidence and access to healthcare we combined a dataset of measles incidence (https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-06-24) across the planet, with a dataset of access to healthcare in different urban areas around the world (https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md). Explore the dashboard to see measles cases and metrics of access to healthcare in individual countries, as well as maps and graphs showing how these countries compare to each other.
-
-https://doi.org/10.1126/science.aay6485
-
-Plans-Rubió, P. (2025). Measles Vaccination Coverage and Anti-Measles Herd Immunity Levels in the World and WHO Regions Worsened from 2019 to 2023. Vaccines, 13(2), 157. https://doi.org/10.3390/vaccines13020157
-
-
 
 Row {data-height=500}
 -------------------------------------
-
-
-```{r, include=FALSE}
-st_as_sf(world_joined_clean)
-```
-
-
-
 
 
 Access to Health Resources and Measles {data-orientation=rows}
@@ -113,7 +110,7 @@ Access to Health Resources and Measles {data-orientation=rows}
 Row {data-height=450}
 -------------------------------------
 
-### Is global population associated with increased measles cases?
+### Is global population associated with increased measles cases in June 2025?
 
 ```{r global plot - total measles cases}
 
@@ -215,37 +212,38 @@ Column {data-width=450}
 
 ![Image from the Centers for Disease Control and Prevention](https://www.cdc.gov/measles/media/images/2024/03/Measles-outbreak.jpg)
 
-   
 Documentation
 ===================================== 
 
-Column {data-width=115}
+Column {data-width=1000}
 -------------------------------------
 ### Code Documentation
 
 
 Data Resources: 
-All data is from TidyTuesdays.
+
+- All data is from TidyTuesdays.
 - [Measles Dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-06-24/readme.md)
 - [Health Metric Dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md)
 
 R Packages: 
--The tidyverse (https://tidyverse.org/) package was used throughout the data processing for reading in the data, data cleaning, and merging the many data frames. The readr section of the package was essential for reading in the initial data. The dplyr section of the package was necessary for merging data frames, changing column names, removing unnecessary columns and rows, and grouping the data. This package is an important package for many data processing scripts in R and R Markdown.
 
--Countrycode (https://vincentarelbundock.github.io/countrycode/) is a package that includes a dataframe containing more than 30 different sets of names or identifiers for the countries of the world. This allowed us to add iso3 country codes to the dataframe of access to healthcare, which then allowed us to join the measles cases dataframe and the access to healthcare dataframe by iso3 codes, which tend to be universal, while country name is not.
+- The tidyverse (https://tidyverse.org/) package was used throughout the data processing for reading in the data, data cleaning, and merging the many data frames. The readr section of the package was essential for reading in the initial data. The dplyr section of the package was necessary for merging data frames, changing column names, removing unnecessary columns and rows, and grouping the data. This package is an important package for many data processing scripts in R and R Markdown.
 
--The viridis (https://cran.r-project.org/web/packages/viridis/index.html) package provides color palettes for graphing that are readable by most people with any type of color blindness. These color palettes are also designed to look good. We used the color palettes for our maps, using a continuous gradient for amounts of cases and discrete bins for the share of the population, for each country. The palette makes the maps easy to read.
+- Countrycode (https://vincentarelbundock.github.io/countrycode/) is a package that includes a dataframe containing more than 30 different sets of names or identifiers for the countries of the world. This allowed us to add iso3 country codes to the dataframe of access to healthcare, which then allowed us to join the measles cases dataframe and the access to healthcare dataframe by iso3 codes, which tend to be universal, while country name is not.
 
--The here (https://cran.r-project.org/web/packages/here/index.html) package is useful for creating files in a specific place within the R project. This is important because its a form of a relative path, which means it works on anyone's computer, if they've pulled the entire github repository. Publicly available code, like this project, needs to be useable by the target audience, especially when they've never interacted with the people who wrote the code. We use this package to create a .csv file of the dataframe from the data cleaning steps, which can then be used for the graphing steps.
+- The viridis (https://cran.r-project.org/web/packages/viridis/index.html) package provides color palettes for graphing that are readable by most people with any type of color blindness. These color palettes are also designed to look good. We used the color palettes for our maps, using a continuous gradient for amounts of cases and discrete bins for the share of the population, for each country. The palette makes the maps easy to read.
 
--The sf (https://cran.r-project.org/web/packages/sf/index.html) package refers to simple features for R, which converts dataframes into simple features objects in R, and provides tools for working with those objects. We used this package to convert a dataframe that included spatial geometry data for each country into a simple features object that could be used to produce maps of the world.
+- The here (https://cran.r-project.org/web/packages/here/index.html) package is useful for creating files in a specific place within the R project. This is important because its a form of a relative path, which means it works on anyone's computer, if they've pulled the entire github repository. Publicly available code, like this project, needs to be useable by the target audience, especially when they've never interacted with the people who wrote the code. We use this package to create a .csv file of the dataframe from the data cleaning steps, which can then be used for the graphing steps.
 
--The leaflet (https://cran.r-project.org/web/packages/leaflet/index.html) package is used for creating interactive maps. We used this package to create maps with mouseover popups on the flex dashboard html page. These popups show the specific data for each country that's contributing to the map, including information that is not included in the coloring of the map.
+- The sf (https://cran.r-project.org/web/packages/sf/index.html) package refers to simple features for R, which converts dataframes into simple features objects in R, and provides tools for working with those objects. We used this package to convert a dataframe that included spatial geometry data for each country into a simple features object that could be used to produce maps of the world.
+ 
+- The leaflet (https://cran.r-project.org/web/packages/leaflet/index.html) package is used for creating interactive maps. We used this package to create maps with mouseover popups on the flex dashboard html page. These popups show the specific data for each country that's contributing to the map, including information that is not included in the coloring of the map.
 
--Tidycountries (https://cran.r-project.org/web/packages/tidycountries/index.html) is a package that includes a dataframe of country-level data for the majority of countries on the planet. We merged this dataframe with our data to get latitude, longitude, and spatial geometry data for each country. These columns were then used to create the maps of measles cases and the share of the population within 1km of a hospital.
+- Tidycountries (https://cran.r-project.org/web/packages/tidycountries/index.html) is a package that includes a dataframe of country-level data for the majority of countries on the planet. We merged this dataframe with our data to get latitude, longitude, and spatial geometry data for each country. These columns were then used to create the maps of measles cases and the share of the population within 1km of a hospital.
 
-FlexDashboard Resources: 
+FlexDashboard Resources:
+
 - [CSS Help](https://www.w3schools.com/css/default.asp)
 
-Column {data-width=115}
--------------------------------------
+
