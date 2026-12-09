@@ -98,6 +98,7 @@ world_df <- world_df %>% select(-country.y)
 library(here)
 write_csv(africa_df, here("data", "africa_df.csv"))
 write_csv(world_df, here("data", "world_df.csv"))
+write_csv(world_df, here("data", "cases_2025_newjoin.csv"))
 
 #check join success (looking at accents on words, etc)
 non_merged_cases_2025 <- anti_join(cases_2025_newjoin, health_name, by = "iso3")
