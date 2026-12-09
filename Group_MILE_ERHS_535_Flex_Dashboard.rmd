@@ -5,7 +5,7 @@ output:
   flexdashboard::flex_dashboard:
     orientation: columns
     vertical_layout: scroll
-    css: cusom_css_file/Group_Mile_CSS_File_Updated.css
+    css: custom_css_file/Group_Mile_CSS_File_Updated.css
     self_contained: false 
 editor_options: 
   chunk_output_type: inline
@@ -18,7 +18,7 @@ knitr::opts_chunk$set(echo = FALSE)
 Project Overview {data-orientation=rows}
 ===================================== 
 
-Row {data-height=450}
+Row {data-height=1000}
 -------------------------------------
 
 ### Project Overview
@@ -107,10 +107,7 @@ finaldatatable <- world_joined_clean %>%
          "Pop. Within 1 km of Pharmacy",
          "Percent Pop. Within 1 km of Hospital") %>% sf::st_drop_geometry()
 
-datatable(finaldatatable) %>%
-  formatRound(columns = c("Latitude", "Longitude", "Percent Pop. Within 1 km of Hospital"), digits = 1) %>%
-  formatRound(columns = c("Hospitals per Capita", "Pharmacies per Capita"), digits = 6) %>%
-  formatRound(columns = c("Total Population", "Total Measles Cases", "Pop. Within 1 km of Hospital", "Pop. Within 1 km of Pharmacy"), digits = 0)
+
 ```
 
 ```{r, include=FALSE}
@@ -126,6 +123,15 @@ Row
 flexdashboard::valueBox(comma(sum(world_joined_clean$measles_total)), icon = "fa-virus", color = "#2878A5")
 ```
 
+Row {data-height=800}
+-------------------------------------
+
+```{r}
+datatable(finaldatatable) %>%
+  formatRound(columns = c("Latitude", "Longitude", "Percent Pop. Within 1 km of Hospital"), digits = 1) %>%
+  formatRound(columns = c("Hospitals per Capita", "Pharmacies per Capita"), digits = 6) %>%
+  formatRound(columns = c("Total Population", "Total Measles Cases", "Pop. Within 1 km of Hospital", "Pop. Within 1 km of Pharmacy"), digits = 0)
+```
 
 Row {data-height=500}
 -------------------------------------
@@ -172,7 +178,6 @@ Row {data-height=450}
 -------------------------------------
 
 ### Is access to health resources, including hospitals and pharmacies, associated with global measles cases per million?
-
     
 ```{r global plot - share of pop within 1 km of hospital}
 
@@ -209,23 +214,25 @@ Column {data-width=550}
 ### Measles Information {data-height=620}
 
 <details open>
-<summary>What is measles?</summary>
+<summary>What is Measles?</summary>
 
-PUT TEXT HERE 
+Measles is caused by the virus Measles morbillivirus. It is a highly contagious disease that can spread through sneezes or coughs. This virus can infect anyone, but most prominently infects and spreads amongst children.  
 
 </details>
 
 <details>
-<summary>Symptoms and transmission</summary>
+<summary>Symptoms and Complications</summary>
 
-PUT TEXT HERE 
-
+Symptoms of Measles include: Cough, Rash, Fever, Runny Nose
+    
+Complications of Measles include: Severe breathing problems and pneumonia, Encephalitis, Blindness, Dehydration
+    
 </details>
 
 <details>
 <summary>Prevention</summary>
 
-PUT TEXT HERE
+Prevention strategies include community-wide vaccination strategies with the MMR vaccine. To prevent spread, isolate from people who are infected. Additional strategies include promoting awareness for this vaccine-preventable disease. 
 
 </details>
 
