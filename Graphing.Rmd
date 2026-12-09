@@ -41,6 +41,9 @@ library(viridis)
 
 ``` {r prepare dataset for global leaflets}
 
+library("tidyverse")
+library("plotly")
+library("viridis")
 library("rnaturalearth")
 library("sf")
 library("leaflet")
@@ -48,6 +51,7 @@ library("tidycountries")
 library("viridis")
 library("countrycode")
 library("scales")
+library("DT")
 
 world_df <- read_csv("data/world_df.csv")
 
@@ -74,11 +78,40 @@ world_joined_clean <- world_joined %>%
                             "<b>Total Population:</b>", format(round(total_population), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
                             "<b>Total Measles Cases:</b>", format(round(measles_total), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
                             "<b>Measles Incidence Rate Per Million:</b>", format(round(measles_incidence_rate_per_1000000_total_population), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
-                            "<b>Number of Hospitals Per Capita:</b>", n_hosp_per_cap, "<br/>",
-                            "<b>Number of Pharmacies Per Capita:</b>", n_pha_per_cap, "<br/>",
+                            "<b>Number of Hospitals Per Capita:</b>", sub("^0", "", trimws(format(round(n_hosp_per_cap, 6), scientific = FALSE, nsmall = 6))), "<br/>",
+                            "<b>Number of Pharmacies Per Capita:</b>", sub("^0", "", trimws(format(round(n_pha_per_cap, 6), scientific = FALSE, nsmall = 6))), "<br/>",
                             "<b>Total Population 1km From Hospital:</b>", format(round(pop_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
                             "<b>Total Population 1km From Pharmacy:</b>", format(round(pop_1km_from_oha), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
                             "<b>Share of Population 1km From Hospital:</b>", format(round(share_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>"))
+
+world_joined_clean <- world_joined_clean %>% filter(!duplicated(geometry))
+#to make the file knit faster
+
+world_joined_clean <- distinct(world_joined_clean)
+
+finaldatatable <- world_joined_clean %>%
+  mutate("Country" = country, 
+         "Latitude" = lat,
+         "Longitude" = lon,
+         "Total Population" = total_population,
+         "Total Measles Cases" = measles_total,
+         "Measles Incidence per Million" = measles_incidence_rate_per_1000000_total_population,
+         "Hospitals per Capita" = n_hosp_per_cap,
+         "Pharmacies per Capita" = n_pha_per_cap,
+         "Pop. Within 1 km of Hospital" = pop_1km_from_hosp,
+         "Pop. Within 1 km of Pharmacy" = pop_1km_from_oha,
+         "Percent Pop. Within 1 km of Hospital" = share_1km_from_hosp) %>%
+  select("Country",
+         "Latitude",
+         "Longitude",
+         "Total Population",
+         "Total Measles Cases",
+         "Measles Incidence per Million",
+         "Hospitals per Capita",
+         "Pharmacies per Capita",
+         "Pop. Within 1 km of Hospital",
+         "Pop. Within 1 km of Pharmacy",
+         "Percent Pop. Within 1 km of Hospital") %>% sf::st_drop_geometry()
 
 world_joined_clean <- distinct(world_joined_clean)
 

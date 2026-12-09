@@ -1,9 +1,3 @@
-.Rproj.user
-.Rhistory
-.RData
-.Ruserdata
 *.html
-*.css
 *.js
-*.scss
-Group_MILE_ERHS_535_Flex_Dashboard.html
+*.css

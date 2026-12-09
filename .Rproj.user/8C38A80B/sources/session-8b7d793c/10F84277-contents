@@ -1,0 +1,93 @@
+---
+title: "Global Evaluation of Measles Cases"
+author: "Marisa, Ian, Lauren, Eleah"
+date: "2026-11-29"
+output: 
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: scroll
+    theme: journal
+    css: Group_Mile_CSS_file.css
+    self_contained: false 
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Global Measles Cases 
+===================================== 
+    
+### Is global population associated with increased measles cases?
+
+Column {data-width=100}
+-------------------------------------
+
+    
+```{r}
+```
+
+
+Access to Health Resources and Measles
+=====================================     
+
+### Is access to health resources, including hospitals and pharmacies, associated with global measles cases per million?
+
+Column {data-width=100}
+-------------------------------------
+    
+```{r}
+```
+
+
+Measles Resources
+===================================== 
+    
+
+
+Column {data-width=45}
+-------------------------------------
+
+### 
+![Measles](https://www.cdc.gov/measles/media/images/2024/03/Measles-outbreak.jpg)
+
+Column {data-width=45}
+-------------------------------------
+
+### What is Measles?
+- Measles is caused by the virus
+
+### Additional Resources
+
+- [CDC Measles Information](https://www.cdc.gov/measles/)
+- [World Health Organization](https://www.who.int/health-topics/measles)
+
+---
+
+```{r}
+```
+    
+   
+Documentation
+=====================================    
+
+### Code Documentation
+
+FlexDashboard Resources: 
+- [CSS Help](https://www.w3schools.com/css/default.asp)
+
+Data Resources: 
+All data was from used from TidyTuesdays.
+- [Measles Dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-06-24/readme.md)
+
+- [Health Metrics Dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md)
+
+
+Column {data-width=100}
+-------------------------------------
+
+
+    
+```{r}
+```
+
