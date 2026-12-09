@@ -5,7 +5,7 @@ output:
   flexdashboard::flex_dashboard:
     orientation: columns
     vertical_layout: scroll
-    css: Group_Mile_CSS_File_Updated.css
+    css: cusom_css_file/Group_Mile_CSS_File_Updated.css
     self_contained: false 
 editor_options: 
   chunk_output_type: inline
