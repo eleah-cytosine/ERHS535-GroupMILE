@@ -221,23 +221,23 @@ Column {data-width=550}
 ### Measles Information {data-height=800}
 
 <details open>
-<summary>What is Measles?</summary>
+<summary>**What is Measles?**</summary>
 
 Measles is a disease caused by the virus Measles morbillivirus. It is highly contagious and spreads person to person through sneezes or coughs. This virus can infect anyone, but most prominently infects and spreads among children.  
 
 </details>
 
 <details>
-<summary>Symptoms and Complications</summary>
+<summary>**Symptoms and Complications**</summary>
 
-Symptoms of Measles include: Cough, Rash, Fever, Runny Nose
+Symptoms: Cough, Rash, Fever, Runny Nose
     
-Complications of Measles include: Severe breathing problems and pneumonia, Encephalitis, Blindness, Dehydration
+Complications: Severe breathing problems and pneumonia, Encephalitis, Blindness, Dehydration
     
 </details>
 
 <details>
-<summary>Prevention</summary>
+<summary>**Prevention**</summary>
 
 The single most effective prevention strategy for measles is community-wide vaccination strategies with the measles, mumps, and rubella (MMR) vaccine. Individual awareness and consideration can also help prevent spread. Those who feel sick or show signs of this disease should isolate from others and seek care as needed. To prevent spread, healthy individuals should also stay distanced from people who are infected and could spread the disease.
 
