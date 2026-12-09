@@ -27,9 +27,10 @@ Measles is a highly contagious disease, generally spread by droplets full of vir
 
 One possible contributor to the drop in vaccination rate could be access to healthcare, which varies by government and socioeconomic status. In order to investigate potential correlation between measles incidence and access to healthcare we combined a June 2025 snapshot of a [dataset of global measles incidence](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-06-24), with a [dataset of global healthcare access metrics](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md). Explore the dashboard to see measles cases in June 2025 and metrics of access to healthcare in individual countries, as well as interactive maps and data tables illustrating how these countries compare to each other.
 
+
 #### References
 
-Michael J. Mina et al., (2019). Measles virus infection diminishes preexisting antibodies that offer protection from other pathogens. Science366,599-606. https://doi.org/10.1126/science.aay6485
+Mina, M. J., Kula, T., Leng, Y., Li, M., de Vries, R. D., Knip, M., Siljander, H., Rewers, M., Choy, D. F., Wilson, M. S., Larman, H. B., Nelson, A. N., Griffin, D. E., de Swart, R. L., & Elledge, S. J. (2019). Measles virus infection diminishes preexisting antibodies that offer protection from other pathogens. Science (New York, N.Y.), 366(6465), 599–606. https://doi.org/10.1126/science.aay6485
 
 Plans-Rubió, P. (2025). Measles Vaccination Coverage and Anti-Measles Herd Immunity Levels in the World and WHO Regions Worsened from 2019 to 2023. Vaccines, 13(2), 157. https://doi.org/10.3390/vaccines13020157
 
