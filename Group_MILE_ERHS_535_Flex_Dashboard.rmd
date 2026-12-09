@@ -91,7 +91,7 @@ finaldatatable <- world_joined_clean %>%
          "Pharmacies per Capita",
          "Pop. Within 1 km of Hospital",
          "Pop. Within 1 km of Pharmacy",
-         "Percent Pop. Within 1 km of Hospital")
+         "Percent Pop. Within 1 km of Hospital") %>% sf::st_drop_geometry()
 
 datatable(finaldatatable) %>%
   formatRound(columns = c("Latitude", "Longitude", "Percent Pop. Within 1 km of Hospital"), digits = 1) %>%
