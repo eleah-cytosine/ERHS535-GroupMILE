@@ -1,7 +1,0 @@
-"0",""
-"0","pal2 <- colorBin(palette = viridis(n = 8), "
-"0","                      domain = world_joined_clean$share_1km_from_hosp,"
-"0","                 bins = c(0,15,30,45,60,75,90,105))"
-"2","Error in colorBin(palette = viridis(n = 8), domain = world_joined_clean$share_1km_from_hosp,  : 
-  could not find function ""colorBin""
-"
