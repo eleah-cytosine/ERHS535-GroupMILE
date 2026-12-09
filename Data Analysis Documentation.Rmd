@@ -12,7 +12,17 @@ knitr::opts_chunk$set(echo = TRUE)
 The data comes from several sources. The first data set involved in our project 
 is a Tidy Tuesday data set from 06/24/25, regarding measles cases information worldwide. 
 The data has information about measles and rubella cases, population numbers, and more 
-for almost all of the countries around the world. 
+for almost all of the countries around the world, going back 10+ years.
+
+The second data set involved in our project is a Tidy Tuesday data set from 9/29/26.
+This data set has different metrics of health data, such as average distance from a 
+hospital, what proportion of the population is within 1 km of a hospital, and more. 
+
+The first steps of our data analysis process included removing unneeded data from 
+each data set. For example, we removed all rubella-related data from the first data 
+set, to focus exclusively on measles. We sorted out only the most recent year of data 
+for each country, whether that was 2025 or an earlier year, and used the most 
+recent data to continue on with.
 
 ## Data Cleaning
 
