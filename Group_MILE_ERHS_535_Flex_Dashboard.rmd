@@ -153,7 +153,8 @@ pal <- colorNumeric(palette = viridis(n = 5),
                       domain = world_joined_clean$measles_total)
 
 leaflet(world_joined_clean) %>%
-  addTiles() %>%
+  addTiles(options = tileOptions(noWrap = TRUE)) %>%
+  setView(lng = 0, lat = 20, zoom = 2) %>%
   addPolygons(
     fillColor = ~pal(measles_total),
     fillOpacity = 0.8,
@@ -183,7 +184,8 @@ pal2 <- colorBin(palette = viridis(n = 5),
                  bins = c(0,15,30,60,120))
 
 leaflet(world_joined_clean) %>%
-  addTiles() %>%
+  addTiles(options = tileOptions(noWrap = TRUE)) %>%
+  setView(lng = 0, lat = 20, zoom = 2) %>%
   addPolygons(
     fillColor = ~pal2(share_1km_from_hosp),
     fillOpacity = 0.8,

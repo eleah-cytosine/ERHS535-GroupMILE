@@ -71,14 +71,14 @@ world_joined_clean <- world_joined %>%
          share_1km_from_hosp) %>%
   mutate(popup_info = paste("<h3 style='text-align:center;'>", country, "</h3>", #style means title
                             "<hr>", #small horizontal line to break up text
-                            "<b>Total Population:</b>", total_population, "<br/>",
-                            "<b>Total Measles Cases:</b>", measles_total, "<br/>",
-                            "<b>Measles Incidence Rate Per Million:</b>", measles_incidence_rate_per_1000000_total_population, "<br/>",
+                            "<b>Total Population:</b>", format(round(total_population), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Total Measles Cases:</b>", format(round(measles_total), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Measles Incidence Rate Per Million:</b>", format(round(measles_incidence_rate_per_1000000_total_population), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
                             "<b>Number of Hospitals Per Capita:</b>", n_hosp_per_cap, "<br/>",
                             "<b>Number of Pharmacies Per Capita:</b>", n_pha_per_cap, "<br/>",
-                            "<b>Total Population 1km From Hospital:</b>", pop_1km_from_hosp, "<br/>",
-                            "<b>Total Population 1km From Pharmacy:</b>", pop_1km_from_oha, "<br/>",
-                            "<b>Share of Population 1km From Hospital:</b>", share_1km_from_hosp, "<br/>"))
+                            "<b>Total Population 1km From Hospital:</b>", format(round(pop_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Total Population 1km From Pharmacy:</b>", format(round(pop_1km_from_oha), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Share of Population 1km From Hospital:</b>", format(round(share_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>"))
 
 world_joined_clean <- distinct(world_joined_clean)
 
@@ -111,9 +111,9 @@ leaflet(world_joined_clean) %>%
 
 ```{r global plot - share of pop within 1 km of hospital}
 
-pal2 <- colorBin(palette = viridis(n = 5), 
+pal2 <- colorBin(palette = viridis(n = 8), 
                       domain = world_joined_clean$share_1km_from_hosp,
-                 bins = c(0,15,30,60,120))
+                 bins = c(0,15,30,45,60,75,90,105))
 
 leaflet(world_joined_clean) %>%
   addTiles() %>%
