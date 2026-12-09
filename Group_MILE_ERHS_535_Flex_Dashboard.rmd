@@ -1,5 +1,5 @@
 ---
-title: "Snapshot: Global Evaluation of Measles Cases"
+title: "Snapshot: Global Evaluation of Measles and Healthcare Access"
 author: "Eleah Flockhart, Ian McKinzey, Lauren Hunstad, Marisa Foster"
 output: 
   flexdashboard::flex_dashboard:
@@ -26,7 +26,6 @@ Row {data-height=1000}
 Measles is a highly contagious disease, generally spread by droplets full of virus from an infected person's mouth and nose. Before the measles vaccine, it was a common childhood illness that resulted in the death of many children every year. The disease was especially deadly due to its suppression of the immune system, and ability to remove acquired immunity to other diseases gained from vaccination or prior exposure (Mina et al., 2019). However, the invention and widespread adoption of the measles vaccine has made the disease rare in areas where vaccination rates are high enough to provide herd immunity. Since the virus does not naturally transmit to humans from anything except other humans, and the vaccine effectively prevents people from catching the virus, measles can be effectively controlled, and potentially even eliminated, through vaccination. However, vaccination rates have been dropping since 2019 all over the world, allowing the disease to spread (Plans-Rubio, 2025).
 
 One possible contributor to the drop in vaccination rate could be access to healthcare, which varies by government and socioeconomic status. In order to investigate potential correlation between measles incidence and access to healthcare we combined a June 2025 snapshot of a [dataset of global measles incidence](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-06-24), with a [dataset of global healthcare access metrics](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md). Explore the dashboard to see measles cases in June 2025 and metrics of access to healthcare in individual countries, as well as interactive maps and data tables illustrating how these countries compare to each other.
-
 
 #### References
 
@@ -212,6 +211,37 @@ leaflet(world_joined_clean) %>%
 
 ```
 
+Row {data-height=450}
+-------------------------------------
+
+### Number of Pharmacies Per Capita by Country
+This global interactive map shows countries colored by the number of pharmacies per capita (amount per person) existing within that country.
+_Zoom in and out, and click on each country to see key demographic, measles, and health access information._
+```{r global plot - number of pharmacies per capita}
+
+pal2 <- colorBin(palette = viridis(n = 5), 
+                      domain = world_joined_clean$n_pha_per_cap,
+                 bins = c(0, .00004, .00008, .00016, .00032, .00064))
+
+leaflet(world_joined_clean) %>%
+  addTiles(options = tileOptions(noWrap = TRUE)) %>%
+  setView(lng = 0, lat = 20, zoom = 2) %>%
+  addPolygons(
+    fillColor = ~pal2(n_pha_per_cap),
+    fillOpacity = 0.8,
+    color = "white",
+    weight = 0.5,
+    popup = ~popup_info) %>%
+  addLegend(
+    position = "bottomright",
+    pal = pal2,
+    values = world_joined_clean$n_pha_per_cap,
+    title = "Number of Pharmacies Per Capita",
+    opacity = 0.8,
+    labFormat = labelFormat(digits = 6)
+  )
+
+```
 Measles Resources
 ===================================== 
 
