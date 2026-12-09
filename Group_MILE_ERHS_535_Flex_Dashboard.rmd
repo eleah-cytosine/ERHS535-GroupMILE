@@ -223,7 +223,7 @@ Column {data-width=550}
 <details open>
 <summary>What is Measles?</summary>
 
-Measles is caused by the virus Measles morbillivirus. It is a highly contagious disease that can spread through sneezes or coughs. This virus can infect anyone, but most prominently infects and spreads amongst children.  
+Measles is a disease caused by the virus Measles morbillivirus. It is highly contagious and spreads person to person through sneezes or coughs. This virus can infect anyone, but most prominently infects and spreads among children.  
 
 </details>
 
@@ -239,7 +239,7 @@ Complications of Measles include: Severe breathing problems and pneumonia, Encep
 <details>
 <summary>Prevention</summary>
 
-Prevention strategies include community-wide vaccination strategies with the MMR vaccine. To prevent spread, isolate from people who are infected. Additional strategies include promoting awareness for this vaccine-preventable disease. 
+The single most effective prevention strategy for measles is community-wide vaccination strategies with the measles, mumps, and rubella (MMR) vaccine. Individual awareness and consideration can also help prevent spread. Those who feel sick or show signs of this disease should isolate from others and seek care as needed. To prevent spread, healthy individuals should also stay distanced from people who are infected and could spread the disease.
 
 </details>
 
