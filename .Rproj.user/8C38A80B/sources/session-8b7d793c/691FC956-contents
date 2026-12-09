@@ -1,6 +1,6 @@
 ---
 title: "Global Evaluation of Measles Cases"
-author: "Marisa, Ian, Lauren, Eleah"
+author: "Eleah Flockhart, Ian McKinzey, Lauren Hunstad, Marisa Foster"
 date: "2026-11-29"
 output: 
   flexdashboard::flex_dashboard:
