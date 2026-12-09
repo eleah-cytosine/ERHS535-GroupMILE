@@ -55,14 +55,14 @@ world_joined_clean <- world_joined %>%
          share_1km_from_hosp) %>%
   mutate(popup_info = paste("<h3 style='text-align:center;'>", country, "</h3>", #style means title
                             "<hr>", #small horizontal line to break up text
-                            "<b>Total Population:</b>", total_population, "<br/>",
-                            "<b>Total Measles Cases:</b>", measles_total, "<br/>",
-                            "<b>Measles Incidence Rate Per Million:</b>", measles_incidence_rate_per_1000000_total_population, "<br/>",
-                            "<b>Number of Hospitals Per Capita:</b>", n_hosp_per_cap, "<br/>",
-                            "<b>Number of Pharmacies Per Capita:</b>", n_pha_per_cap, "<br/>",
-                            "<b>Total Population 1km From Hospital:</b>", pop_1km_from_hosp, "<br/>",
-                            "<b>Total Population 1km From Pharmacy:</b>", pop_1km_from_oha, "<br/>",
-                            "<b>Share of Population 1km From Hospital:</b>", share_1km_from_hosp, "<br/>"))
+                            "<b>Total Population:</b>", format(round(total_population), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Total Measles Cases:</b>", format(round(measles_total), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Measles Incidence Rate Per Million:</b>", format(round(measles_incidence_rate_per_1000000_total_population), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Number of Hospitals Per Capita:</b>", sub("^0", "", trimws(format(round(n_hosp_per_cap, 6), scientific = FALSE, nsmall = 6))), "<br/>",
+                            "<b>Number of Pharmacies Per Capita:</b>", sub("^0", "", trimws(format(round(n_pha_per_cap, 6), scientific = FALSE, nsmall = 6))), "<br/>",
+                            "<b>Total Population 1km From Hospital:</b>", format(round(pop_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Total Population 1km From Pharmacy:</b>", format(round(pop_1km_from_oha), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Share of Population 1km From Hospital:</b>", format(round(share_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>"))
 
 world_joined_clean <- world_joined_clean %>% filter(!duplicated(geometry))
 #to make the file knit faster
@@ -102,7 +102,7 @@ datatable(finaldatatable) %>%
 Row
 -------------------------------------
 
-### Reported Measles cases in 2025
+### Reported Measles cases in June 2025
 
 ```{r value box - total cases}
 flexdashboard::valueBox(comma(sum(world_joined_clean$measles_total)), icon = "fa-virus", color = "#2878A5")
