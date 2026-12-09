@@ -142,7 +142,7 @@ Row {data-height=450}
 
 ### Which countries had the most Measles cases in June 2025? 
 
-#### This global interactive map shows countries colored by the total measles cases, representing the sum of clinically-compatible, epidemiologically-linked, and laboratory-confirmed cases reported within each country. Click on each country to see key demographic, measles, and health access information.
+#### This global interactive map shows countries colored by the total measles cases, representing the sum of clinically-compatible, epidemiologically-linked, and laboratory-confirmed cases reported within each country. Zoom in and out, and click on each country to see key demographic, measles, and health access information.
 
 ```{r global plot - total measles cases}
 
@@ -176,9 +176,9 @@ leaflet(world_joined_clean) %>%
 Row {data-height=450}
 -------------------------------------
 
-### Let's look at healthcare access across the world in the context of measles?  
+### Let's look at healthcare access across the world in the context of measles  
 
-#### This global interactive map shows countries colored by the share of their population who is within 1 kilometer of a hospital. Click on each country to see key demographic, measles, and health access information.
+#### This global interactive map shows countries colored by the share of their population who is within 1 kilometer of a hospital. Zoom in and out, and click on each country to see key demographic, measles, and health access information.
 
 ```{r global plot - share of pop within 1 km of hospital}
 
