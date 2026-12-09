@@ -9,6 +9,11 @@ output: word_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+The data comes from several sources. The first data set involved in our project 
+is a Tidy Tuesday data set from 06/24/25, regarding measles cases information worldwide. 
+The data has information about measles and rubella cases, population numbers, and more 
+for almost all of the countries around the world. 
+
 ## Data Cleaning
 
 #Pre-data cleaning notes from Brooke
