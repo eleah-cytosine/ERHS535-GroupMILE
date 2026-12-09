@@ -7,7 +7,8 @@ output:
     vertical_layout: scroll
     css: Group_Mile_CSS_File_Updated.css
     self_contained: false 
-
+editor_options: 
+  chunk_output_type: inline
 ---
 
 ```{r setup, include=FALSE}
@@ -82,8 +83,34 @@ world_joined_clean <- world_joined_clean %>% filter(!duplicated(geometry))
 
 world_joined_clean <- distinct(world_joined_clean)
 
-datatable(world_joined_clean)
+finaldatatable <- world_joined_clean %>%
+  mutate("Country" = country, 
+         "Latitude" = lat,
+         "Longitude" = lon,
+         "Total Population" = total_population,
+         "Total Measles Cases" = measles_total,
+         "Measles Incidence per Million" = measles_incidence_rate_per_1000000_total_population,
+         "Hospitals per Capita" = n_hosp_per_cap,
+         "Pharmacies per Capita" = n_pha_per_cap,
+         "Pop. Within 1 km of Hospital" = pop_1km_from_hosp,
+         "Pop. Within 1 km of Pharmacy" = pop_1km_from_oha,
+         "Percent Pop. Within 1 km of Hospital" = share_1km_from_hosp) %>%
+  select("Country",
+         "Latitude",
+         "Longitude",
+         "Total Population",
+         "Total Measles Cases",
+         "Measles Incidence per Million",
+         "Hospitals per Capita",
+         "Pharmacies per Capita",
+         "Pop. Within 1 km of Hospital",
+         "Pop. Within 1 km of Pharmacy",
+         "Percent Pop. Within 1 km of Hospital") %>% sf::st_drop_geometry()
 
+datatable(finaldatatable) %>%
+  formatRound(columns = c("Latitude", "Longitude", "Percent Pop. Within 1 km of Hospital"), digits = 1) %>%
+  formatRound(columns = c("Hospitals per Capita", "Pharmacies per Capita"), digits = 6) %>%
+  formatRound(columns = c("Total Population", "Total Measles Cases", "Pop. Within 1 km of Hospital", "Pop. Within 1 km of Pharmacy"), digits = 0)
 ```
 
 ```{r, include=FALSE}
@@ -123,7 +150,8 @@ pal <- colorNumeric(palette = viridis(n = 5),
                       domain = world_joined_clean$measles_total)
 
 leaflet(world_joined_clean) %>%
-  addTiles() %>%
+  addTiles(options = tileOptions(noWrap = TRUE)) %>%
+  setView(lng = 0, lat = 20, zoom = 2) %>%
   addPolygons(
     fillColor = ~pal(measles_total),
     fillOpacity = 0.8,
@@ -153,7 +181,8 @@ pal2 <- colorBin(palette = viridis(n = 5),
                  bins = c(0,15,30,60,120))
 
 leaflet(world_joined_clean) %>%
-  addTiles() %>%
+  addTiles(options = tileOptions(noWrap = TRUE)) %>%
+  setView(lng = 0, lat = 20, zoom = 2) %>%
   addPolygons(
     fillColor = ~pal2(share_1km_from_hosp),
     fillOpacity = 0.8,
