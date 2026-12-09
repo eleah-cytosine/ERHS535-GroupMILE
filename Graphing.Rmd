@@ -98,25 +98,29 @@ world_joined_clean <- distinct(world_joined_clean)
 st_as_sf(world_joined_clean)
 
 ```
-# ```{r region plots}
-# 
-# world_w_regions <- full_join(cases_)
-# 
-# mini_plot <- world_joined_clean %>%
-#   ggplot() +
-#   geom_point(aes(x = measles_incidence_rate_per_1000000_total_population, y = total_population,
-#                  color = n_hosp_per_cap,
-#                  group = country)) +
-#   labs(title = "Measles Incidence Per Million by Total Population",
-#        subtitle = "June 2025, World Health Organization",
-#        x = "Measles Incidence (per million)",
-#        y = "Total Population",
-#        color = "Number of Hospitals per Capita") +
-#   scale_color_viridis() +
-#   facet_wrap(country, nrow = 2)
-# 
-# 
-# ggplotly(mini_plot)
+```{r region plots}
+
+library("here")
+cases_2025_newjoin <- read_csv("data/cases_2025_newjoin.csv")
+
+world_w_regions <- world_df %>%
+  left_join(select(cases_2025_newjoin, iso3, region), by = "iso3")
+
+mini_plot <- world_w_regions %>%
+  ggplot() +
+  geom_point(aes(x = measles_incidence_rate_per_1000000_total_population, y = total_population,
+                 color = n_hosp_per_cap,
+                 group = country)) +
+  labs(title = "Measles Incidence Per Million by Total Population",
+       subtitle = "June 2025, World Health Organization",
+       x = "Measles Incidence (per million)",
+       y = "Total Population",
+       color = "Number of Hospitals per Capita") +
+  scale_color_viridis() +
+  facet_wrap(world_w_regions$region.x, nrow = 2)
+
+
+ggplotly(mini_plot)
 
 ```
 
