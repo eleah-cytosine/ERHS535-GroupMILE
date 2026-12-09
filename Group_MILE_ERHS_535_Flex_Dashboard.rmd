@@ -69,14 +69,14 @@ world_joined_clean <- world_joined %>%
          share_1km_from_hosp) %>%
   mutate(popup_info = paste("<h3 style='text-align:center;'>", country, "</h3>", #style means title
                             "<hr>", #small horizontal line to break up text
-                            "<b>Total Population:</b>", total_population, "<br/>",
-                            "<b>Total Measles Cases:</b>", measles_total, "<br/>",
-                            "<b>Measles Incidence Rate Per Million:</b>", measles_incidence_rate_per_1000000_total_population, "<br/>",
-                            "<b>Number of Hospitals Per Capita:</b>", n_hosp_per_cap, "<br/>",
-                            "<b>Number of Pharmacies Per Capita:</b>", n_pha_per_cap, "<br/>",
-                            "<b>Total Population 1km From Hospital:</b>", pop_1km_from_hosp, "<br/>",
-                            "<b>Total Population 1km From Pharmacy:</b>", pop_1km_from_oha, "<br/>",
-                            "<b>Share of Population 1km From Hospital:</b>", share_1km_from_hosp, "<br/>"))
+                            "<b>Total Population:</b>", format(round(total_population), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Total Measles Cases:</b>", format(round(measles_total), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Measles Incidence Rate Per Million:</b>", format(round(measles_incidence_rate_per_1000000_total_population), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Number of Hospitals Per Capita:</b>", sub("^0", "", trimws(format(round(n_hosp_per_cap, 6), scientific = FALSE, nsmall = 6))), "<br/>",
+                            "<b>Number of Pharmacies Per Capita:</b>", sub("^0", "", trimws(format(round(n_pha_per_cap, 6), scientific = FALSE, nsmall = 6))), "<br/>",
+                            "<b>Total Population 1km From Hospital:</b>", format(round(pop_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Total Population 1km From Pharmacy:</b>", format(round(pop_1km_from_oha), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>",
+                            "<b>Share of Population 1km From Hospital:</b>", format(round(share_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>"))
 
 world_joined_clean <- world_joined_clean %>% filter(!duplicated(geometry))
 #to make the file knit faster
@@ -133,9 +133,10 @@ datatable(finaldatatable) %>%
   formatRound(columns = c("Total Population", "Total Measles Cases", "Pop. Within 1 km of Hospital", "Pop. Within 1 km of Pharmacy"), digits = 0)
 ```
 
+
+
 Row {data-height=500}
 -------------------------------------
-
 
 Access to Health Resources and Measles {data-orientation=rows}
 =====================================    
@@ -143,7 +144,7 @@ Access to Health Resources and Measles {data-orientation=rows}
 Row {data-height=450}
 -------------------------------------
 
-### Is global population associated with increased measles cases in June 2025?
+### This global interactive map shows countries colored by the total measles cases, representing the sum of clinically-compatible, epidemiologically-linked, and laboratory-confirmed cases reported within each country. Click on each country to see key demographic, measles, and health access information.
 
 ```{r global plot - total measles cases}
 
@@ -177,8 +178,8 @@ leaflet(world_joined_clean) %>%
 Row {data-height=450}
 -------------------------------------
 
-### Is access to health resources, including hospitals and pharmacies, associated with global measles cases per million?
-    
+### This global interactive map shows countries colored by the share of their population who is within 1 kilometer of a hospital. Click on each country to see key demographic, measles, and health access information.
+
 ```{r global plot - share of pop within 1 km of hospital}
 
 pal2 <- colorBin(palette = viridis(n = 5), 
@@ -211,7 +212,7 @@ Measles Resources
 Column {data-width=550}
 -------------------------------------
 
-### Measles Information {data-height=620}
+### Measles Information {data-height=800}
 
 <details open>
 <summary>What is Measles?</summary>
@@ -264,21 +265,19 @@ Data Resources:
 
 R Packages: 
 
-- The tidyverse (https://tidyverse.org/) package was used throughout the data processing for reading in the data, data cleaning, and merging the many data frames. The readr section of the package was essential for reading in the initial data. The dplyr section of the package was necessary for merging data frames, changing column names, removing unnecessary columns and rows, and grouping the data. This package is an important package for many data processing scripts in R and R Markdown.
+-The [tidyverse](https://tidyverse.org/) package was used throughout the data processing for reading in the data, data cleaning, and merging the many data frames. The readr section of the package was essential for reading in the initial data. The dplyr section of the package was necessary for merging data frames, changing column names, removing unnecessary columns and rows, and grouping the data. This package is an important package for many data processing scripts in R and R Markdown.
 
-- Countrycode (https://vincentarelbundock.github.io/countrycode/) is a package that includes a dataframe containing more than 30 different sets of names or identifiers for the countries of the world. This allowed us to add iso3 country codes to the dataframe of access to healthcare, which then allowed us to join the measles cases dataframe and the access to healthcare dataframe by iso3 codes, which tend to be universal, while country name is not.
+-[Countrycode](https://vincentarelbundock.github.io/countrycode/) is a package that includes a dataframe containing more than 30 different sets of names or identifiers for the countries of the world. This allowed us to add iso3 country codes to the dataframe of access to healthcare, which then allowed us to join the measles cases dataframe and the access to healthcare dataframe by iso3 codes, which tend to be universal, while country name is not.
 
-- The viridis (https://cran.r-project.org/web/packages/viridis/index.html) package provides color palettes for graphing that are readable by most people with any type of color blindness. These color palettes are also designed to look good. We used the color palettes for our maps, using a continuous gradient for amounts of cases and discrete bins for the share of the population, for each country. The palette makes the maps easy to read.
+-The [viridis](https://cran.r-project.org/web/packages/viridis/index.html) package provides color palettes for graphing that are readable by most people with any type of color blindness. These color palettes are also designed to look good. We used the color palettes for our maps, using a continuous gradient for amounts of cases and discrete bins for the share of the population, for each country. The palette makes the maps easy to read.
 
-- The here (https://cran.r-project.org/web/packages/here/index.html) package is useful for creating files in a specific place within the R project. This is important because its a form of a relative path, which means it works on anyone's computer, if they've pulled the entire github repository. Publicly available code, like this project, needs to be useable by the target audience, especially when they've never interacted with the people who wrote the code. We use this package to create a .csv file of the dataframe from the data cleaning steps, which can then be used for the graphing steps.
+-The [here](https://cran.r-project.org/web/packages/here/index.html) package is useful for creating files in a specific place within the R project. This is important because its a form of a relative path, which means it works on anyone's computer, if they've pulled the entire github repository. Publicly available code, like this project, needs to be useable by the target audience, especially when they've never interacted with the people who wrote the code. We use this package to create a .csv file of the dataframe from the data cleaning steps, which can then be used for the graphing steps.
 
-- The sf (https://cran.r-project.org/web/packages/sf/index.html) package refers to simple features for R, which converts dataframes into simple features objects in R, and provides tools for working with those objects. We used this package to convert a dataframe that included spatial geometry data for each country into a simple features object that could be used to produce maps of the world.
- 
-- The leaflet (https://cran.r-project.org/web/packages/leaflet/index.html) package is used for creating interactive maps. We used this package to create maps with mouseover popups on the flex dashboard html page. These popups show the specific data for each country that's contributing to the map, including information that is not included in the coloring of the map.
+-The [sf](https://cran.r-project.org/web/packages/sf/index.html) package refers to simple features for R, which converts dataframes into simple features objects in R, and provides tools for working with those objects. We used this package to convert a dataframe that included spatial geometry data for each country into a simple features object that could be used to produce maps of the world.
 
-- Tidycountries (https://cran.r-project.org/web/packages/tidycountries/index.html) is a package that includes a dataframe of country-level data for the majority of countries on the planet. We merged this dataframe with our data to get latitude, longitude, and spatial geometry data for each country. These columns were then used to create the maps of measles cases and the share of the population within 1km of a hospital.
+-The [leaflet](https://cran.r-project.org/web/packages/leaflet/index.html) package is used for creating interactive maps. We used this package to create maps with mouseover popups on the flex dashboard html page. These popups show the specific data for each country that's contributing to the map, including information that is not included in the coloring of the map.
 
-FlexDashboard Resources:
+-[Tidycountries](https://cran.r-project.org/web/packages/tidycountries/index.html) is a package that includes a dataframe of country-level data for the majority of countries on the planet. We merged this dataframe with our data to get latitude, longitude, and spatial geometry data for each country. These columns were then used to create the maps of measles cases and the share of the population within 1km of a hospital.
 
 - [CSS Help](https://www.w3schools.com/css/default.asp)
 
