@@ -148,8 +148,9 @@ Access to Health Resources and Measles {data-orientation=rows}
 Row {data-height=450}
 -------------------------------------
 
-### This global interactive map shows countries colored by the total measles cases, representing the sum of clinically-compatible, epidemiologically-linked, and laboratory-confirmed cases reported within each country in June 2025. Click on each country to see key demographic, measles, and health access information.
-
+### Total Measles Cases by Country
+This global interactive map shows countries colored by the total measles cases, representing the sum of clinically-compatible, epidemiologically-linked, and laboratory-confirmed cases reported within each country in June 2025. 
+_Zoom in and out, and click on each country to see key demographic, measles, and health access information._
 ```{r global plot - total measles cases}
 
 library(tidyverse)
@@ -182,8 +183,9 @@ leaflet(world_joined_clean) %>%
 Row {data-height=450}
 -------------------------------------
 
-### This global interactive map shows countries colored by the share of their population who is within 1 kilometer of a hospital. Click on each country to see key demographic, measles, and health access information.
-
+### Share of Population Within 1 Km of Hospital by Country
+This global interactive map shows countries colored by the share of their population who is within 1 kilometer of a hospital.
+_Zoom in and out, and click on each country to see key demographic, measles, and health access information._
 ```{r global plot - share of pop within 1 km of hospital}
 
 pal2 <- colorBin(palette = viridis(n = 5), 
