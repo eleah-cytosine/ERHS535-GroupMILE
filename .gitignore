@@ -3,3 +3,6 @@
 .RData
 .Ruserdata
 *.html
+*.css
+*.js
+*.scss
