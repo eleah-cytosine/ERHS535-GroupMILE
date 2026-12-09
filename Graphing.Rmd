@@ -18,6 +18,25 @@ library(plotly)
 library(viridis)
 ```
 
+<<<<<<< HEAD
+```{r africa plot}
+# mini_to_plot <- read_csv("data/africa_df.csv")
+# 
+# mini_plot <- mini_to_plot %>%
+#   ggplot() +
+#   geom_point(aes(x = measles_incidence_rate_per_1000000_total_population, y = total_population, 
+#                  color = n_hosp_per_cap, 
+#                  group = country)) +
+#   labs(title = "Measles Incidence Per Million by Total Population",
+#        subtitle = "Countries in Africa, 2025",
+#        x = "Measles Incidence (per million)",
+#        y = "Total Population", 
+#        color = "Number of Hospitals per Capita") + 
+#   scale_color_viridis()
+# 
+# 
+# ggplotly(mini_plot)
+=======
 ```{r (test) africa plot, eval=FALSE}
 mini_to_plot <- read_csv("data/africa_df.csv")
 
@@ -34,6 +53,7 @@ mini_plot <- mini_to_plot %>%
   scale_color_viridis()
 
 ggplotly(mini_plot)
+>>>>>>> fac2a0bce4f8cddd77bc7b9edfddc9aa0cc18f31
 
 ```
 

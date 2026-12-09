@@ -13,10 +13,13 @@ body {
   
 }
 
+h1, h2, h3 {
+  text-align: center;
+}
+
 .navbar {
   background-image: url("https://www.cdc.gov/measles/media/images/2024/03/Measles-outbreak.jpg");
   background-repeat: no-repeat;
   background-position: right center;
   background-size: 200px auto;
 }
-
