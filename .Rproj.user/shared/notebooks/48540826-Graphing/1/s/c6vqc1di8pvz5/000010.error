@@ -1,1 +1,0 @@
-{"frames":[],"message":"Error in colorBin(palette = viridis(n = 8), domain = world_joined_clean$share_1km_from_hosp,  : \n  could not find function \"colorBin\"\n"}
