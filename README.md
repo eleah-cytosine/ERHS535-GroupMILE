@@ -8,5 +8,5 @@ Eleah Flockhart, Ian McKinzey, Lauren Hunstad, and Marisa Foster
  
   One possible contributor to the drop in vaccination rate could be access to healthcare. Access to healthcare varies by government and socioeconomic status, but also In order to investigate potential correlation between measles incidence and access to healthcare we combined a dataset of [measles incidence](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-06-24) across the planet, with a dataset of access to [healthcare in different urban areas around the world](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-29/readme.md). Explore the dashboard to see measles cases and metrics of access to healthcare in individual countries, as well as maps and graphs showing how these countries compare to each other.
 
-Warning:
-DataReadIn2026_11_18.Rmd likely needs to be run before Group_MILE_ERHS_535_Flex_Dashboard.rmd will work.
+Getting started:
+Group_MILE_ERHS_535_Flex_Dashboard.rmd is the file that will create the dashboard when knitted.
