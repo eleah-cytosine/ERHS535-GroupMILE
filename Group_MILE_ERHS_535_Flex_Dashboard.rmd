@@ -172,7 +172,7 @@ leaflet(world_joined_clean) %>%
     popup = ~popup_info
   ) %>%
   addLegend(
-    position = "bottomright",
+    position = "topright",
     pal = pal,
     values = world_joined_clean$measles_total,
     title = "Total Measles Cases",
@@ -204,7 +204,7 @@ leaflet(world_joined_clean) %>%
     popup = ~popup_info
   ) %>%
   addLegend(
-    position = "bottomright",
+    position = "topright",
     pal = pal2,
     values = world_joined_clean$share_1km_from_hosp,
     title = "Share of Population Within 1 Km of Hospital",
@@ -236,7 +236,7 @@ leaflet(world_joined_clean) %>%
     weight = 0.5,
     popup = ~popup_info) %>%
   addLegend(
-    position = "bottomright",
+    position = "topright",
     pal = pal2,
     values = world_joined_clean$n_pha_per_cap,
     title = "Number of Pharmacies Per Capita",
