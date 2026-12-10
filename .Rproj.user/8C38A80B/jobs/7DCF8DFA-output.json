@@ -1,7 +1,0 @@
-[1,"Installing 'flexdashboard' ...\n"]
-[2,"Installing package into ‘/Users/imckinzey/Library/R/arm64/4.6/library’\n(as ‘lib’ is unspecified)\n"]
-[2,"trying URL 'https://cran.rstudio.com/bin/macosx/sonoma-arm64/contrib/4.6/flexdashboard_0.6.3.tgz'\n"]
-[1,"The downloaded binary packages are in\n"]
-[1,"\t/var/folders/xx/170_xh6n31ndg7hbghx_1yh40000gp/T//RtmpupQV3X/downloaded_packages\n"]
-[2,"Content type 'application/x-gzip' length 361546 bytes (353 KB)\n==================================================\ndownloaded 353 KB\n\n"]
-[2,"\n\n✔ Package 'flexdashboard' successfully installed.\n"]
