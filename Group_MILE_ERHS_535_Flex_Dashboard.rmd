@@ -15,6 +15,99 @@ editor_options:
 knitr::opts_chunk$set(echo = FALSE)
 ```
 
+```{r join, data cleaning and creation of csv files for graphing}
+library(tidyverse)
+library(countrycode)
+
+cases_year <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-06-24/cases_year.csv') 
+health <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-09-29/health.csv')
+
+#data clean up, removing un-needed data, etc
+cases_year_clean <- cases_year %>%
+  select(-total_suspected_measles_rubella_cases, -rubella_total, -rubella_lab_confirmed, -rubella_epi_linked,
+         -rubella_clinical, -rubella_incidence_rate_per_1000000_total_population, -discarded_cases, 
+         -discarded_non_measles_rubella_cases_per_100000_total_population, -annualized_population_most_recent_year_only)
+
+cases_2025 <- cases_year_clean %>%
+  filter(year == "2025") %>%
+  mutate(region = case_match(
+    region,
+    "AFRO" ~ "Africa", 
+    "AMRO" ~ "Americas",
+    "EMRO" ~ "Eastern Mediterranean",
+    "EURO" ~ "Europe",
+    "SEARO" ~ "South-East Asia",
+    "WPRO" ~ "Western Pacific"))
+
+#create another data set with non-measles data to make merging easier
+otherinfodata <- cases_year_clean %>% select(region, country, iso3, year, total_population)
+
+otherinfodata <- otherinfodata %>% group_by(country)
+
+otherinfodata <- slice_max(otherinfodata, order_by = year, n = 1)
+
+cases_2025 <- cases_2025 %>% select(-region, -iso3, -year, -total_population)
+
+#merge measles data with country data for finalized measles data set
+cases_2025_newjoin <- left_join(otherinfodata, cases_2025, by = "country")
+
+#make NAs into zeroes
+cases_2025_newjoin <- cases_2025_newjoin %>% mutate(measles_total = ifelse(!is.na(measles_total), measles_total, 0)) %>% mutate(measles_lab_confirmed = ifelse(!is.na(measles_lab_confirmed), measles_lab_confirmed, 0)) %>% mutate(measles_epi_linked = ifelse(!is.na(measles_epi_linked), measles_epi_linked, 0)) %>% mutate(measles_clinical = ifelse(!is.na(measles_clinical), measles_clinical, 0)) %>% mutate(measles_incidence_rate_per_1000000_total_population = ifelse(!is.na(measles_incidence_rate_per_1000000_total_population), measles_incidence_rate_per_1000000_total_population, 0))
+
+#remove an incorrect row where the country is listed as NA
+cases_2025_newjoin <- cases_2025_newjoin %>% filter(year != 2013)
+
+#clean up the health data set into a usable format
+health_name <- health %>%
+  rename(country = GC_CNT_GAD_2025, 
+         n_hosp_per_cap = HL_FPC_HOS_2025,
+         n_pha_per_cap = HL_FPC_PHA_2025,
+         pop_1km_from_hosp = HL_POP_HOS_2025, 
+         pop_1km_from_oha = HL_POP_PHA_2025,
+         share_1km_from_hosp = HL_SHP_HOS_2025, 
+         share_1km_from_pha = HL_SHP_PHA_2025
+         ) %>%
+  group_by(country) %>%
+  summarize(n_hosp_per_cap = mean(n_hosp_per_cap, na.rm = TRUE), 
+            n_pha_per_cap = mean(n_pha_per_cap, na.rm = TRUE),
+            pop_1km_from_hosp = sum(pop_1km_from_hosp, na.rm = TRUE), 
+            pop_1km_from_oha = sum(pop_1km_from_oha, na.rm = TRUE),
+            share_1km_from_hosp = mean(share_1km_from_hosp, na.rm = TRUE),
+            share_1km_from_pha = mean(share_1km_from_pha, na.rm = TRUE)
+            )
+
+#ignore the error about Kosovo, we don't need to fix it to use this data set for our purpose
+#removing Northern Cyprus which is not recognized as a country in other data sets
+health_name <- health_name %>% mutate(iso3 = countrycode(health_name$country, origin = "country.name.en", destination = "iso3c", warn = TRUE, custom_match = c(
+  "México" = "MEX"))) %>% slice(-126)
+
+#merge measles data set with hospital/healthcare data set
+merged_cases_2025 <- inner_join(cases_2025_newjoin, health_name, by = "iso3")
+
+#trial data set with data from African countries to trial graphing/mapping
+cases_2025_africa <- cases_2025_newjoin %>%
+  filter(region == "AFRO")
+
+africa_df <- inner_join(cases_2025_africa, health_name, by = "iso3")
+
+#same data set as merged_cases_2025, but used to load into the graphing Rmd
+world_df <- inner_join(cases_2025_newjoin, health_name, by = "iso3")
+
+#remove extra country column that was causing graphing errors in the graphing Rmd
+world_df <- world_df %>% select(-country.y)
+
+#write csv files to the project of the trial data set and the world data set
+library(here)
+write_csv(africa_df, here("data", "africa_df.csv"))
+write_csv(world_df, here("data", "world_df.csv"))
+write_csv(world_df, here("data", "cases_2025_newjoin.csv"))
+
+#check join success (looking at accents on words, etc)
+non_merged_cases_2025 <- anti_join(cases_2025_newjoin, health_name, by = "iso3")
+non_merged_cases_2025_2 <- anti_join(health_name, cases_2025_newjoin, by = "iso3")
+```
+
+
 Project Overview {data-orientation=rows}
 ===================================== 
 
@@ -304,19 +397,21 @@ Column {data-width=1000}
 
 **R Packages:**
 
--The [tidyverse](https://tidyverse.org/) package was used throughout the data processing for reading in the data, data cleaning, and merging the many data frames. The readr section of the package was essential for reading in the initial data. The dplyr section of the package was necessary for merging data frames, changing column names, removing unnecessary columns and rows, and grouping the data. This package is an important package for many data processing scripts in R and R Markdown.
+- The [tidyverse](https://tidyverse.org/) package was used throughout the data processing for reading in the data, data cleaning, and merging the many data frames. The readr section of the package was essential for reading in the initial data. The dplyr section of the package was necessary for merging data frames, changing column names, removing unnecessary columns and rows, and grouping the data. This package is an important package for many data processing scripts in R and R Markdown.
 
--[Countrycode](https://vincentarelbundock.github.io/countrycode/) is a package that includes a dataframe containing more than 30 different sets of names or identifiers for the countries of the world. This allowed us to add iso3 country codes to the dataframe of access to healthcare, which then allowed us to join the measles cases dataframe and the access to healthcare dataframe by iso3 codes, which tend to be universal, while country name is not.
+- [Countrycode](https://vincentarelbundock.github.io/countrycode/) is a package that includes a dataframe containing more than 30 different sets of names or identifiers for the countries of the world. This allowed us to add iso3 country codes to the dataframe of access to healthcare, which then allowed us to join the measles cases dataframe and the access to healthcare dataframe by iso3 codes, which tend to be universal, while country name is not.
 
--The [viridis](https://cran.r-project.org/web/packages/viridis/index.html) package provides color palettes for graphing that are readable by most people with any type of color blindness. These color palettes are also designed to look good. We used the color palettes for our maps, using a continuous gradient for amounts of cases and discrete bins for the share of the population, for each country. The palette makes the maps easy to read.
+- The [viridis](https://cran.r-project.org/web/packages/viridis/index.html) package provides color palettes for graphing that are readable by most people with any type of color blindness. These color palettes are also designed to look good. We used the color palettes for our maps, using a continuous gradient for amounts of cases and discrete bins for the share of the population, for each country. The palette makes the maps easy to read.
 
--The [here](https://cran.r-project.org/web/packages/here/index.html) package is useful for creating files in a specific place within the R project. This is important because its a form of a relative path, which means it works on anyone's computer, if they've pulled the entire github repository. Publicly available code, like this project, needs to be useable by the target audience, especially when they've never interacted with the people who wrote the code. We use this package to create a .csv file of the dataframe from the data cleaning steps, which can then be used for the graphing steps.
+- The [here](https://cran.r-project.org/web/packages/here/index.html) package is useful for creating files in a specific place within the R project. This is important because its a form of a relative path, which means it works on anyone's computer, if they've pulled the entire github repository. Publicly available code, like this project, needs to be useable by the target audience, especially when they've never interacted with the people who wrote the code. We use this package to create a .csv file of the dataframe from the data cleaning steps, which can then be used for the graphing steps.
 
--The [sf](https://cran.r-project.org/web/packages/sf/index.html) package refers to simple features for R, which converts dataframes into simple features objects in R, and provides tools for working with those objects. We used this package to convert a dataframe that included spatial geometry data for each country into a simple features object that could be used to produce maps of the world.
+- The [sf](https://cran.r-project.org/web/packages/sf/index.html) package refers to simple features for R, which converts dataframes into simple features objects in R, and provides tools for working with those objects. We used this package to convert a dataframe that included spatial geometry data for each country into a simple features object that could be used to produce maps of the world.
 
--The [leaflet](https://cran.r-project.org/web/packages/leaflet/index.html) package is used for creating interactive maps. We used this package to create maps with mouseover popups on the flex dashboard html page. These popups show the specific data for each country that's contributing to the map, including information that is not included in the coloring of the map.
+- The [leaflet](https://cran.r-project.org/web/packages/leaflet/index.html) package is used for creating interactive maps. We used this package to create maps with mouseover popups on the flex dashboard html page. These popups show the specific data for each country that's contributing to the map, including information that is not included in the coloring of the map.
 
--[Tidycountries](https://cran.r-project.org/web/packages/tidycountries/index.html) is a package that includes a dataframe of country-level data for the majority of countries on the planet. We merged this dataframe with our data to get latitude, longitude, and spatial geometry data for each country. These columns were then used to create the maps of measles cases and the share of the population within 1km of a hospital.
+- [Tidycountries](https://cran.r-project.org/web/packages/tidycountries/index.html) is a package that includes a dataframe of country-level data for the majority of countries on the planet. We merged this dataframe with our data to get latitude, longitude, and spatial geometry data for each country. These columns were then used to create the maps of measles cases and the share of the population within 1km of a hospital.
+
+**CSS Resources:**
 
 - [CSS Help](https://www.w3schools.com/css/default.asp)
 
