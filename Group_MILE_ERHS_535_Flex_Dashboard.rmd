@@ -82,7 +82,7 @@ world_joined_clean <- world_joined %>%
                             "<b>Share of Population 1km From Hospital:</b>", format(round(share_1km_from_hosp), big.mark = ",", scientific = FALSE, trim = TRUE), "<br/>"))
 
 world_joined_clean <- world_joined_clean %>% filter(!duplicated(geometry))
-#to make the file knit faster
+#to make the file knit faster, filters out the duplicated geometries
 
 world_joined_clean <- distinct(world_joined_clean)
 
@@ -151,7 +151,7 @@ Row {data-height=450}
 This global interactive map shows countries colored by the total measles cases, representing the sum of clinically-compatible, epidemiologically-linked, and laboratory-confirmed cases reported within each country in June 2025. 
 _Zoom in and out, and click on each country to see key demographic, measles, and health access information._
 
-```{r global plot - total measles cases}
+```{r global plot - total measles cases, fig.height=5, fig.width=5}
 
 library(tidyverse)
 library(plotly)
@@ -187,7 +187,7 @@ Row {data-height=450}
 This global interactive map shows countries colored by the share of their population who is within 1 kilometer of a hospital.
 _Zoom in and out, and click on each country to see key demographic, measles, and health access information._
 
-```{r global plot - share of pop within 1 km of hospital}
+```{r global plot - share of pop within 1 km of hospital, fig.height=5, fig.width=5}
 
 pal2 <- colorBin(palette = viridis(n = 5), 
                       domain = world_joined_clean$share_1km_from_hosp,
@@ -220,7 +220,7 @@ Row {data-height=450}
 This global interactive map shows countries colored by the number of pharmacies per capita (amount per person) existing within that country.
 _Zoom in and out, and click on each country to see key demographic, measles, and health access information._
 
-```{r global plot - number of pharmacies per capita}
+```{r global plot - number of pharmacies per capita, fig.height=5, fig.width=5}
 
 pal2 <- colorBin(palette = viridis(n = 5), 
                       domain = world_joined_clean$n_pha_per_cap,
